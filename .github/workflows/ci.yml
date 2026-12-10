@@ -22,6 +22,7 @@ jobs:
       - name: Preparar arquivos e limpar ícones incompatíveis
         run: |
           cp custom.css home/custom.css
+          cp custom.js home/custom.js
           find home -name "*.md" -exec sed -i '/^[[:space:]]*icon:/d' {} +
       - name: Construir e publicar site
         run: mkdocs gh-deploy --force
