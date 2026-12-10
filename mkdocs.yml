@@ -5,10 +5,13 @@ docs_dir: home
 theme:
   name: material
   language: pt-BR
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
     - scheme: default
-      primary: blue
-      accent: blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Mudar para modo escuro
@@ -26,6 +29,9 @@ theme:
     - navigation.footer
     - search.suggest
     - search.highlight
+
+extra_css:
+  - custom.css
 
 plugins:
   - search:
