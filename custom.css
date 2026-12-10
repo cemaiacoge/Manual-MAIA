@@ -1,36 +1,209 @@
-/* 1. CORES PRINCIPAIS DO SITE */
+/* =========================================================
+   TEMA VISUAL ESTILO GITBOOK - MANUAL MAIA (CGE/MG)
+   ========================================================= */
+
 :root {
-  --md-primary-fg-color: #1e3a8a;        /* Cor da barra superior e links ativos */
-  --md-accent-fg-color: #2563eb;         /* Cor ao passar o mouse nos links */
-  --md-default-fg-color: #1f2937;        /* Cor padrão do texto principal */
+  --md-primary-fg-color: #ffffff;
+  --md-primary-bg-color: #1f2937;
+  --md-accent-fg-color: #dc2626;
+  --md-default-fg-color: #1f2937;
+  --gitbook-red: #dc2626;
+  --gitbook-border: #e5e7eb;
+  --gitbook-muted: #475569;
 }
 
-/* 2. TAMANHO E ESPAÇAMENTO DO TEXTO */
+/* 1. BARRA SUPERIOR BRANCA E MINIMALISTA */
+.md-header {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid var(--gitbook-border);
+  box-shadow: none !important;
+}
+
+.md-header__title,
+.md-header__button {
+  color: #1f2937 !important;
+}
+
+/* Caixa de busca arredondada no topo direito */
+.md-search__form {
+  background-color: #f8fafc !important;
+  border: 1px solid var(--gitbook-border);
+  border-radius: 8px;
+  height: 36px;
+}
+
+.md-search__input {
+  color: #1f2937 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.75rem;
+}
+
+.md-search__input::placeholder {
+  color: #64748b !important;
+}
+
+.md-search__icon {
+  color: #64748b !important;
+}
+
+/* 2. MENU LATERAL ESQUERDO (CARTÃO COM INDICADOR VERMELHO) */
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  background-color: #ffffff;
+  border: 1px solid var(--gitbook-border);
+  border-radius: 12px;
+  padding: 12px 8px;
+  margin-top: 12px;
+}
+
+.md-nav {
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.md-nav__title {
+  display: none; /* Remove título duplicado no topo do menu */
+}
+
+.md-nav__link {
+  color: var(--gitbook-muted) !important;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.md-nav__link:hover {
+  color: var(--gitbook-red) !important;
+}
+
+/* Item ativo no menu com barra e texto vermelhos */
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: var(--gitbook-red) !important;
+  font-weight: 600;
+  border-left: 2px solid var(--gitbook-red);
+}
+
+/* 3. ÁREA CENTRAL DE LEITURA E TÍTULOS */
+.md-grid {
+  max-width: 1360px;
+}
+
+.md-content__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
 .md-typeset {
-  font-size: 0.85rem;                    /* Tamanho da letra do texto (padrão é 0.8rem) */
-  line-height: 1.7;                      /* Espaçamento entre as linhas */
-  color: #1f2937;                        /* Cor dos parágrafos */
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #1f2937;
 }
 
-/* 3. TÍTULOS DOS CAPÍTULOS */
 .md-typeset h1 {
-  font-size: 1.9rem;                     /* Tamanho do título principal */
+  font-size: 2rem;
   font-weight: 700;
-  color: #0f172a;                        /* Cor do título principal */
+  color: #111827;
+  line-height: 1.25;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--gitbook-border);
 }
 
 .md-typeset h2 {
-  font-size: 1.4rem;                     /* Tamanho dos subtítulos */
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 2rem;
+}
+
+.md-typeset h3 {
+  font-size: 1.15rem;
   font-weight: 600;
-  color: #1e293b;
+  color: #1f2937;
 }
 
-/* 4. MENU LATERAL ESQUERDO (SUMÁRIO) */
-.md-nav {
-  font-size: 0.78rem;                    /* Tamanho da letra no menu lateral */
+/* 4. LINKS SUBLINHADOS EM VERMELHO */
+.md-typeset a {
+  color: var(--gitbook-red) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* 5. LARGURA DA ÁREA DE LEITURA */
-.md-grid {
-  max-width: 1320px;                     /* Deixa a área central mais ampla, como no GitBook */
+.md-typeset a:hover {
+  color: #991b1b !important;
+}
+
+/* 5. CITAÇÕES DE LEIS (BLOCKQUOTES) */
+.md-typeset blockquote {
+  border-left: 3px solid #cbd5e1;
+  color: #374151;
+  padding: 4px 0 4px 20px;
+  margin: 20px 0;
+  background: transparent;
+}
+
+/* 6. CAIXAS DE NOTAS / REFERÊNCIAS (HINTS DO GITBOOK) */
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: #f3f4f6 !important;
+  border: none !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  padding: 14px 18px;
+  color: #4b5563;
+  font-size: 0.82rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background-color: transparent !important;
+  padding-left: 28px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* 7. BOTÕES DE RODAPÉ (ANTERIOR / PRÓXIMO EM CARTÕES) */
+.md-footer {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-top: none;
+}
+
+.md-footer__inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 24px 40px;
+  gap: 16px;
+}
+
+.md-footer__link {
+  border: 1px solid var(--gitbook-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #1f2937 !important;
+  transition: border-color 0.15s ease;
+}
+
+.md-footer__link:hover {
+  border-color: var(--gitbook-red);
+  opacity: 1;
+}
+
+.md-footer__direction {
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.md-footer__title {
+  color: #111827;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.md-footer-meta {
+  background-color: #f8fafc !important;
+  border-top: 1px solid var(--gitbook-border);
+  color: #64748b !important;
 }
