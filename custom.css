@@ -1,0 +1,338 @@
+/* =========================================================
+   TEMA PERSONALIZADO - MANUAL MAIA (CGE/MG)
+   ========================================================= */
+
+:root {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-bg-color: #18181b;
+  --md-accent-fg-color: #0877a2;
+  --md-default-fg-color: #18181b;
+  --gitbook-red: #dc2626;
+  --gitbook-teal: #0877a2;
+  --gitbook-nav-blue: #3b5b7c;
+  --gitbook-bg-blue: #f2f7fb;
+  --gitbook-border: #dce6ef;
+}
+
+/* 1. FUNDO GERAL AZUL CLARO SUAVE */
+body,
+.md-container,
+.md-main {
+  background-color: var(--gitbook-bg-blue) !important;
+}
+
+/* 2. BARRA SUPERIOR BRANCA COM E-MAIL */
+.md-header {
+  background-color: #ffffff !important;
+  color: #18181b !important;
+  border-bottom: 1px solid var(--gitbook-border);
+  box-shadow: none !important;
+}
+
+.md-header__title,
+.md-header__button {
+  color: #18181b !important;
+  font-weight: 700;
+}
+
+.md-header__button.md-logo {
+  color: var(--gitbook-red) !important;
+}
+
+.maia-support-box {
+  display: flex;
+  align-items: center;
+  margin-right: 16px;
+  padding: 5px 12px;
+  background-color: #f0f7fb;
+  border: 1px solid #d5e6f2;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.maia-support-box a {
+  color: var(--gitbook-teal) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.maia-support-box a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 960px) {
+  .maia-support-box {
+    display: none;
+  }
+}
+
+.md-search__form {
+  background-color: #f8fafc !important;
+  border: 1px solid var(--gitbook-border);
+  border-radius: 8px;
+  height: 36px;
+}
+
+.md-search__input {
+  color: #18181b !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.75rem;
+}
+
+.md-search__input::placeholder,
+.md-search__icon {
+  color: #64748b !important;
+}
+
+/* 3. MENU LATERAL ESTENDIDO ATÉ O FIM DA PÁGINA */
+.md-sidebar--primary {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  background-color: #ffffff;
+  border: 1px solid var(--gitbook-border);
+  border-radius: 12px;
+  padding: 14px 10px;
+  min-height: calc(100vh - 76px);
+  max-height: calc(100vh - 76px);
+  box-shadow: 0 2px 6px rgba(8, 119, 162, 0.04);
+}
+
+.md-nav {
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.md-nav__title {
+  display: none;
+}
+
+.md-nav__link {
+  color: var(--gitbook-nav-blue) !important;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease;
+}
+
+.md-nav__link:hover {
+  color: var(--gitbook-red) !important;
+}
+
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: var(--gitbook-red) !important;
+  font-weight: 600;
+  border-left: 2px solid var(--gitbook-red);
+}
+
+/* 4. ÁREA DE LEITURA CENTRAL E ÍCONES NOS TÍTULOS */
+.md-grid {
+  max-width: 1380px;
+}
+
+.md-content__inner {
+  max-width: 840px;
+  margin: 12px auto 24px;
+  padding: 28px 40px 48px;
+  background-color: #ffffff;
+  border: 1px solid var(--gitbook-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(8, 119, 162, 0.03);
+}
+
+.md-typeset {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #18181b;
+}
+
+/* Remove o fundo amarelo da tag <mark> usada pelo GitBook, mantendo a cor da fonte */
+.md-typeset mark {
+  background-color: transparent !important;
+  padding: 0;
+}
+
+.md-typeset h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.25;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--gitbook-border);
+}
+
+.md-typeset h1::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background-color: var(--gitbook-teal);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.maia-home-page .md-typeset h1::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.md-typeset h2 {
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #18181b;
+  margin-top: 2rem;
+}
+
+.md-typeset h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #18181b;
+}
+
+.maia-letter-heading,
+.maia-letter-heading * {
+  color: #0877a2 !important;
+}
+
+/* 5. LINKS SUBLINHADOS EM VERMELHO */
+.md-typeset a {
+  color: var(--gitbook-red) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.md-typeset a:hover {
+  color: #b91c1c !important;
+}
+
+/* 6. CITAÇÕES E TABELAS INVISÍVEIS DO GITBOOK */
+.md-typeset blockquote {
+  border-left: 2px solid #cbd5e1;
+  color: #27272a;
+  padding: 2px 0 2px 20px;
+  margin: 20px 0;
+  background: transparent;
+}
+
+.md-typeset table:not([class]) {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  margin: 20px 0;
+}
+
+.md-typeset table:not([class]) th {
+  display: none;
+}
+
+.md-typeset table:not([class]) td {
+  border: none !important;
+  border-left: 2px solid #cbd5e1 !important;
+  padding: 4px 0 4px 20px !important;
+  color: #27272a;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.md-typeset table:not([class]) td:first-child:empty {
+  display: none;
+}
+
+/* 7. CAIXAS DE REFERÊNCIAS / NOTAS */
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: #f4f7fa !important;
+  border: none !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  padding: 14px 18px;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+/* 8. BOTÕES ANTERIOR / PRÓXIMO E RODAPÉ OFICIAL */
+.md-footer {
+  background-color: var(--gitbook-bg-blue) !important;
+  color: #18181b !important;
+}
+
+.md-footer__inner {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 8px 0 36px;
+  gap: 16px;
+}
+
+.md-footer__link {
+  background-color: #ffffff;
+  border: 1px solid var(--gitbook-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #18181b !important;
+  transition: border-color 0.15s ease;
+}
+
+.md-footer__link:hover {
+  border-color: var(--gitbook-teal);
+  opacity: 1;
+}
+
+.md-footer__direction {
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.md-footer__title {
+  color: #18181b;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+/* Barra de rodapé inferior com brasão de MG e ano */
+.md-footer-meta {
+  background-color: #ffffff !important;
+  border-top: 1px solid var(--gitbook-border);
+  color: #475569 !important;
+}
+
+.md-footer-meta__inner {
+  max-width: 1380px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.md-copyright {
+  display: none; /* Esconde o texto padrão "Made with Material for MkDocs" */
+}
+
+.maia-custom-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.maia-custom-footer img {
+  height: 46px;
+  width: auto;
+}
+
+.maia-custom-footer-year {
+  margin: 0 auto;
+  padding-right: 46px; /* Centraliza o ano compensando a largura do brasão */
+  font-weight: 500;
+}
