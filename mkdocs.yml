@@ -6,7 +6,7 @@ theme:
   name: material
   language: pt-BR
   font:
-    text: Inter
+    text: Source Serif 4
     code: JetBrains Mono
   palette:
     - scheme: default
@@ -16,8 +16,8 @@ theme:
         icon: material/brightness-7
         name: Mudar para modo escuro
     - scheme: slate
-      primary: blue
-      accent: blue
+      primary: red
+      accent: red
       toggle:
         icon: material/brightness-4
         name: Mudar para modo claro
