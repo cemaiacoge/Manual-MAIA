@@ -58,7 +58,7 @@ Nos termos do art. 1º da citada lei, o abuso de autoridade restará configurado
 
 O processo administrativo, propriamente dito, se subdivide em fases, com objetivo de legitimar a ação da Administração Pública na apuração dos ilícitos disciplinares. São elas:
 
-**a)** instauração, com a publicação do ato que constitui a comissão processante emitido pela autoridade competente;\
+<mark style="color:$tint;">**a)**</mark> instauração, com a publicação do ato que constitui a comissão processante emitido pela autoridade competente;\
 **b)** instrução processual, indiciamento, defesa e relatório, que constitui a fase conduzida pela comissão processante;\
 **c)** julgamento, realizado pela autoridade competente.
 
@@ -79,9 +79,13 @@ Dessa forma, a atuação da Administração Pública mediante Processo Administr
 
 ***
 
-<sup>**163**</sup>**&#x20;Cf. a tabela “Visão geral do regime disciplinar da Lei n° 869/1952”, no tópico 2 deste Manual.**\
-<sup>**164**</sup>**&#x20;CARVALHO, Antonio Carlos Alencar. Manual de Processo Administrativo Disciplinar e sindicância: à luz da jurisprudência dos Tribunais e da casuística da Administração Pública. 4ª. ed. Belo Horizonte: Fórum, 2014. P. 196.**\
-<sup>**165**</sup>**&#x20;CARVALHO FILHO, Jose dos Santos. Manual de Direito Administrativo. Rio de Janeiro: Lumen Juris, 2005. P. 788**<sup>**166**</sup>**&#x20;Os fatos identificados preliminarmente serão submetidos ao contraditório e à ampla defesa, e, em todos os casos, a confirmação ou não da materialidade e da autoria só ocorrerá, efetivamente, quando concluído o trabalho de apuração.**
+<sup>**163**</sup>**&#x20;Cf. a tabela “Visão geral do regime disciplinar da Lei n° 869/1952”, no tópico 2 deste Manual.**
+
+<sup>**164**</sup>**&#x20;CARVALHO, Antonio Carlos Alencar. Manual de Processo Administrativo Disciplinar e sindicância: à luz da jurisprudência dos Tribunais e da casuística da Administração Pública. 4ª. ed. Belo Horizonte: Fórum, 2014. P. 196.**
+
+<sup>**165**</sup>**&#x20;CARVALHO FILHO, Jose dos Santos. Manual de Direito Administrativo. Rio de Janeiro: Lumen Juris, 2005. P. 788**
+
+<sup>**166**</sup>**&#x20;Os fatos identificados preliminarmente serão submetidos ao contraditório e à ampla defesa, e, em todos os casos, a confirmação ou não da materialidade e da autoria só ocorrerá, efetivamente, quando concluído o trabalho de apuração.**
 
 <sup>**167**</sup>**&#x20;DEZAN, Sandro Lúcio. Direito administrativo disciplinar: direito processual. Curitiba: Juruá, 2013 – pag. 71/72**\
 <sup>**168**</sup>**&#x20;Código de Processo Civil. Capítulo X - Do Julgamento Conforme o Estado do Processo**\
