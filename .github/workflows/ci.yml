@@ -19,8 +19,9 @@ jobs:
       - name: Instalar MkDocs Material
         run: |
           pip install mkdocs-material mkdocs-literate-nav
-      - name: Limpar ícones incompatíveis do GitBook
+      - name: Preparar arquivos e limpar ícones incompatíveis
         run: |
+          cp custom.css home/custom.css
           find home -name "*.md" -exec sed -i '/^[[:space:]]*icon:/d' {} +
       - name: Construir e publicar site
         run: mkdocs gh-deploy --force
