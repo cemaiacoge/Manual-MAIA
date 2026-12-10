@@ -1,0 +1,36 @@
+/* 1. CORES PRINCIPAIS DO SITE */
+:root {
+  --md-primary-fg-color: #1e3a8a;        /* Cor da barra superior e links ativos */
+  --md-accent-fg-color: #2563eb;         /* Cor ao passar o mouse nos links */
+  --md-default-fg-color: #1f2937;        /* Cor padrão do texto principal */
+}
+
+/* 2. TAMANHO E ESPAÇAMENTO DO TEXTO */
+.md-typeset {
+  font-size: 0.85rem;                    /* Tamanho da letra do texto (padrão é 0.8rem) */
+  line-height: 1.7;                      /* Espaçamento entre as linhas */
+  color: #1f2937;                        /* Cor dos parágrafos */
+}
+
+/* 3. TÍTULOS DOS CAPÍTULOS */
+.md-typeset h1 {
+  font-size: 1.9rem;                     /* Tamanho do título principal */
+  font-weight: 700;
+  color: #0f172a;                        /* Cor do título principal */
+}
+
+.md-typeset h2 {
+  font-size: 1.4rem;                     /* Tamanho dos subtítulos */
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* 4. MENU LATERAL ESQUERDO (SUMÁRIO) */
+.md-nav {
+  font-size: 0.78rem;                    /* Tamanho da letra no menu lateral */
+}
+
+/* 5. LARGURA DA ÁREA DE LEITURA */
+.md-grid {
+  max-width: 1320px;                     /* Deixa a área central mais ampla, como no GitBook */
+}
