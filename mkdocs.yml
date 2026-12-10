@@ -1,4 +1,4 @@
-site_name: Manual MAIA - CGE/MG
+site_name: MAIA
 site_url: https://cemaiacoge.github.io/Manual-MAIA/
 docs_dir: home
 
@@ -16,8 +16,8 @@ theme:
         icon: material/brightness-7
         name: Mudar para modo escuro
     - scheme: slate
-      primary: red
-      accent: red
+      primary: cyan
+      accent: cyan
       toggle:
         icon: material/brightness-4
         name: Mudar para modo claro
@@ -32,6 +32,9 @@ theme:
 extra_css:
   - custom.css
 
+extra_javascript:
+  - custom.js
+
 plugins:
   - search:
       lang: pt
@@ -45,3 +48,6 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - tables
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
