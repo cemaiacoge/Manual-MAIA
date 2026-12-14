@@ -29,20 +29,30 @@ function obterBrasaoEstado(callback) {
 }
 
 function ajustarAlturaMenuLateral() {
-  const scrollwrap = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
+  const sidebarInner = document.querySelector(".md-sidebar--primary .md-sidebar__inner");
   const header = document.querySelector(".md-header");
   const footerMeta = document.querySelector(".md-footer-meta");
-  if (!scrollwrap || window.innerWidth < 1220) {
-    if (scrollwrap) scrollwrap.style.height = "";
+
+  if (!sidebarInner) return;
+
+  if (window.innerWidth < 1220) {
+    sidebarInner.style.top = "";
+    sidebarInner.style.bottom = "";
     return;
   }
 
-  const headerBottom = header ? header.getBoundingClientRect().bottom : 48;
-  const footerMetaTop = footerMeta ? footerMeta.getBoundingClientRect().top : window.innerHeight;
-  const limiteInferior = Math.min(window.innerHeight, footerMetaTop);
-  const alturaDisponivel = Math.max(250, limiteInferior - headerBottom);
+  const headerHeight = header ? header.getBoundingClientRect().height : 48;
+  sidebarInner.style.top = headerHeight + "px";
 
-  scrollwrap.style.height = alturaDisponivel + "px";
+  if (footerMeta) {
+    const footerTop = footerMeta.getBoundingClientRect().top;
+    if (footerTop < window.innerHeight) {
+      sidebarInner.style.bottom = Math.max(0, window.innerHeight - footerTop) + "px";
+      return;
+    }
+  }
+
+  sidebarInner.style.bottom = "0px";
 }
 
 function aplicarAjustesMaia() {
