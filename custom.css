@@ -93,7 +93,7 @@ body,
   color: #64748b !important;
 }
 
-/* 3. LAYOUT DE TELA CHEIA: MENU FIXO NA ESQUERDA ATÉ O RODAPÉ */
+/* 3. LAYOUT DE TELA CHEIA: MENU LATERAL ATÉ O RODAPÉ */
 .md-grid {
   max-width: 100% !important;
   margin-left: 0 !important;
@@ -111,6 +111,7 @@ body,
     width: 16rem !important;
     flex-shrink: 0 !important;
     padding: 0 !important;
+    align-self: stretch !important;
   }
 
   .md-sidebar--primary .md-sidebar__inner {
@@ -196,7 +197,6 @@ body,
   }
 }
 
-/* Barra superior interna da página com o botão Copiar / PDF */
 .maia-page-actions-bar {
   display: flex;
   justify-content: flex-end;
@@ -249,7 +249,6 @@ body,
   flex-shrink: 0;
 }
 
-/* Menu suspenso estilo GitBook */
 .maia-actions-dropdown {
   display: none;
   position: absolute;
@@ -329,7 +328,6 @@ body,
   color: #18181b;
 }
 
-/* Remove o fundo amarelo da tag <mark> usada pelo GitBook, mantendo a cor da fonte */
 .md-typeset mark {
   background-color: transparent !important;
   padding: 0;
@@ -439,30 +437,7 @@ body,
   font-size: 0.82rem;
 }
 
-/* 8. BOTÕES ANTERIOR / PRÓXIMO COMPACTOS + RODAPÉ BRANCO E VERMELHO */
-.md-footer {
-  background-color: var(--gitbook-bg-blue) !important;
-  color: #18181b !important;
-  position: relative;
-  z-index: 15;
-}
-
-.md-footer__inner {
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 4px 20px 28px calc(16rem + 20px) !important;
-  display: flex !important;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-@media screen and (max-width: 76.24em) {
-  .md-footer__inner {
-    padding: 4px 16px 28px 16px !important;
-  }
-}
-
-/* 8. BOTÕES ANTERIOR / PRÓXIMO DO MESMO TAMANHO (50% CADA) */
+/* 8. BOTÕES ANTERIOR / PRÓXIMO MEIO A MEIO + RODAPÉ BRANCO E VERMELHO */
 .md-footer {
   background-color: var(--gitbook-bg-blue) !important;
   color: #18181b !important;
@@ -540,6 +515,37 @@ body,
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Rodapé branco com linha vermelha e sem "Made with Material for MkDocs" */
+.md-footer-meta {
+  background-color: #ffffff !important;
+  border-top: 2px solid var(--gitbook-red) !important;
+  color: var(--gitbook-red) !important;
+  position: relative;
+  z-index: 20;
+}
+
+.md-footer-meta__inner {
+  max-width: 100% !important;
+  padding: 14px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.md-footer-meta__inner > *:not(.maia-custom-footer) {
+  display: none !important;
+}
+
+.maia-custom-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gitbook-red);
 }
 
 /* 9. REGRAS DE IMPRESSÃO / EXPORTAÇÃO EM PDF */
