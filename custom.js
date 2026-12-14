@@ -21,7 +21,7 @@ function ajustarAlturaMenuLateral() {
     }
   }
 
-  const altura = Math.max(180, limiteInferior - headerBottom);
+  const altura = Math.max(1800, limiteInferior - headerBottom);
   sidebarInner.style.top = headerBottom + "px";
   sidebarInner.style.height = altura + "px";
 }
