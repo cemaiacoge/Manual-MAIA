@@ -30,7 +30,6 @@ function copiarConteudoPagina(botaoTitulo) {
   const article = document.querySelector(".md-content__inner");
   if (!article) return;
 
-  // Clona o conteúdo para não copiar o próprio botão
   const clone = article.cloneNode(true);
   const actionsBar = clone.querySelector(".maia-page-actions-bar");
   if (actionsBar) actionsBar.remove();
@@ -69,7 +68,6 @@ async function exportarPdfManualCompleto(descEl) {
   descEl.textContent = "Reunindo todos os capítulos, aguarde...";
 
   try {
-    // Coleta todos os links únicos do menu lateral na ordem do manual
     const linksMenu = Array.from(document.querySelectorAll(".md-sidebar--primary .md-nav__link[href]"));
     const urlsUnicas = [];
     const vistos = new Set();
@@ -247,14 +245,22 @@ function aplicarAjustesMaia() {
     }
   });
 
-  // 4. Monta o rodapé branco e vermelho somente com o ano atual
+  // 4. Monta o rodapé branco com linha vermelha e apenas o ano atual
   const footerMetaInner = document.querySelector(".md-footer-meta__inner");
-  if (footerMetaInner && !document.querySelector(".maia-custom-footer")) {
-    const anoAtual = new Date().getFullYear();
-    const footerDiv = document.createElement("div");
-    footerDiv.className = "maia-custom-footer";
-    footerDiv.textContent = "© " + anoAtual;
-    footerMetaInner.appendChild(footerDiv);
+  if (footerMetaInner) {
+    Array.from(footerMetaInner.children).forEach(function (child) {
+      if (!child.classList.contains("maia-custom-footer")) {
+        child.remove();
+      }
+    });
+
+    if (!document.querySelector(".maia-custom-footer")) {
+      const anoAtual = new Date().getFullYear();
+      const footerDiv = document.createElement("div");
+      footerDiv.className = "maia-custom-footer";
+      footerDiv.textContent = "© " + anoAtual;
+      footerMetaInner.appendChild(footerDiv);
+    }
   }
 
   // 5. Insere o botão de Copiar e Exportar PDF no topo da página
