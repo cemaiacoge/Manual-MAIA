@@ -6,7 +6,6 @@ function obterBrasaoEstado(callback) {
     return;
   }
 
-  // Se estiver na página inicial, pega a imagem direto da capa
   const imgNaPagina = document.querySelector(".md-typeset img");
   const path = window.location.pathname;
   if (imgNaPagina && (path.endsWith("/Manual-MAIA/") || path.endsWith("/Manual-MAIA/index.html"))) {
@@ -15,7 +14,6 @@ function obterBrasaoEstado(callback) {
     return;
   }
 
-  // Nas páginas internas, busca a imagem do brasão a partir da página inicial
   fetch("/Manual-MAIA/")
     .then(function (res) { return res.text(); })
     .then(function (html) {
@@ -30,8 +28,21 @@ function obterBrasaoEstado(callback) {
     .catch(function () {});
 }
 
+function ajustarAlturaMenuLateral() {
+  const scrollwrap = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
+  const footer = document.querySelector(".md-footer");
+  if (!scrollwrap || !footer || window.innerWidth < 1220) return;
+
+  const topOffset = 60; // Altura da barra superior + margem
+  const footerTop = footer.getBoundingClientRect().top;
+  const limiteInferior = Math.min(window.innerHeight - 12, footerTop - 12);
+  const alturaDisponivel = Math.max(200, limiteInferior - topOffset);
+
+  scrollwrap.style.height = alturaDisponivel + "px";
+}
+
 function aplicarAjustesMaia() {
-  // 1. Insere somente o e-mail clicável na barra superior
+  // 1. Insere o e-mail clicável na barra superior
   const headerInner = document.querySelector(".md-header__inner");
   const searchBox = document.querySelector(".md-search");
 
@@ -81,8 +92,12 @@ function aplicarAjustesMaia() {
       }
     });
   }
+
+  ajustarAlturaMenuLateral();
 }
 
+window.addEventListener("scroll", ajustarAlturaMenuLateral, { passive: true });
+window.addEventListener("resize", ajustarAlturaMenuLateral);
 document.addEventListener("DOMContentLoaded", aplicarAjustesMaia);
 if (typeof document$ !== "undefined") {
   document$.subscribe(aplicarAjustesMaia);
