@@ -462,14 +462,41 @@ body,
   }
 }
 
-/* Botões menores no estilo cartões da foto 2 */
+/* 8. BOTÕES ANTERIOR / PRÓXIMO DO MESMO TAMANHO (50% CADA) */
+.md-footer {
+  background-color: var(--gitbook-bg-blue) !important;
+  color: #18181b !important;
+  position: relative;
+  z-index: 15;
+}
+
+.md-footer__inner {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 6px 20px 28px calc(16rem + 20px) !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: flex-end !important;
+  gap: 16px !important;
+}
+
+@media screen and (max-width: 76.24em) {
+  .md-footer__inner {
+    padding: 6px 16px 28px 16px !important;
+  }
+}
+
 .md-footer__link {
+  flex: 0 0 calc(50% - 8px) !important;
+  width: calc(50% - 8px) !important;
+  max-width: calc(50% - 8px) !important;
+  min-width: 0 !important;
+  margin: 0 !important;
   background-color: #ffffff !important;
   border: 1px solid #dce6ef !important;
   border-radius: 10px !important;
   padding: 10px 16px !important;
   min-height: 0 !important;
-  max-width: 48%;
   color: #18181b !important;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -484,6 +511,7 @@ body,
 .md-footer__button {
   margin: 0 4px !important;
   padding: 0 !important;
+  flex-shrink: 0 !important;
 }
 
 .md-footer__button svg {
@@ -509,37 +537,9 @@ body,
   font-size: 0.78rem !important;
   line-height: 1.35 !important;
   margin-top: 2px;
-}
-
-/* Barra de rodapé branca com detalhe vermelho e apenas o ano */
-.md-footer-meta {
-  background-color: #ffffff !important;
-  border-top: 3px solid var(--gitbook-red) !important;
-  color: var(--gitbook-red) !important;
-}
-
-.md-footer-meta__inner {
-  max-width: 100% !important;
-  padding: 14px 24px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.md-copyright {
-  display: none !important;
-}
-
-.maia-custom-footer {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--gitbook-red);
-  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 9. REGRAS DE IMPRESSÃO / EXPORTAÇÃO EM PDF */
