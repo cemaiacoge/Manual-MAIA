@@ -1,33 +1,3 @@
-let brasaoUrlCache = null;
-
-function obterBrasaoEstado(callback) {
-  if (brasaoUrlCache) {
-    callback(brasaoUrlCache);
-    return;
-  }
-
-  const imgNaPagina = document.querySelector(".md-typeset img");
-  const path = window.location.pathname;
-  if (imgNaPagina && (path.endsWith("/Manual-MAIA/") || path.endsWith("/Manual-MAIA/index.html"))) {
-    brasaoUrlCache = imgNaPagina.src;
-    callback(brasaoUrlCache);
-    return;
-  }
-
-  fetch("/Manual-MAIA/")
-    .then(function (res) { return res.text(); })
-    .then(function (html) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, "text/html");
-      const img = doc.querySelector(".md-typeset img");
-      if (img) {
-        brasaoUrlCache = new URL(img.getAttribute("src"), window.location.origin + "/Manual-MAIA/").href;
-        callback(brasaoUrlCache);
-      }
-    })
-    .catch(function () {});
-}
-
 function ajustarAlturaMenuLateral() {
   const sidebarInner = document.querySelector(".md-sidebar--primary .md-sidebar__inner");
   const header = document.querySelector(".md-header");
@@ -53,6 +23,195 @@ function ajustarAlturaMenuLateral() {
   }
 
   sidebarInner.style.bottom = "0px";
+}
+
+function copiarConteudoPagina(botaoTitulo) {
+  const article = document.querySelector(".md-content__inner");
+  if (!article) return;
+
+  // Clona o conteúdo para não copiar o próprio botão
+  const clone = article.cloneNode(true);
+  const actionsBar = clone.querySelector(".maia-page-actions-bar");
+  if (actionsBar) actionsBar.remove();
+
+  const textoLimpo = clone.innerText.trim();
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(textoLimpo).then(function () {
+      const original = botaoTitulo.textContent;
+      botaoTitulo.textContent = "Copiado!";
+      setTimeout(function () {
+        botaoTitulo.textContent = original;
+      }, 2000);
+    });
+  } else {
+    const textarea = document.createElement("textarea");
+    textarea.value = textoLimpo;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+    const original = botaoTitulo.textContent;
+    botaoTitulo.textContent = "Copiado!";
+    setTimeout(function () {
+      botaoTitulo.textContent = original;
+    }, 2000);
+  }
+}
+
+function exportarPdfPaginaAtual() {
+  window.print();
+}
+
+async function exportarPdfManualCompleto(descEl) {
+  const textoOriginal = descEl.textContent;
+  descEl.textContent = "Reunindo todos os capítulos, aguarde...";
+
+  try {
+    // Coleta todos os links únicos do menu lateral na ordem do manual
+    const linksMenu = Array.from(document.querySelectorAll(".md-sidebar--primary .md-nav__link[href]"));
+    const urlsUnicas = [];
+    const vistos = new Set();
+
+    linksMenu.forEach(function (a) {
+      const urlSemHash = a.href.split("#")[0];
+      if (urlSemHash && !vistos.has(urlSemHash)) {
+        vistos.add(urlSemHash);
+        urlsUnicas.push(urlSemHash);
+      }
+    });
+
+    const paginasHtml = [];
+    for (let i = 0; i < urlsUnicas.length; i++) {
+      descEl.textContent = "Carregando capítulo " + (i + 1) + " de " + urlsUnicas.length + "...";
+      const resp = await fetch(urlsUnicas[i]);
+      const html = await resp.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, "text/html");
+      const conteudo = doc.querySelector(".md-content__inner");
+      if (conteudo) {
+        const barra = conteudo.querySelector(".maia-page-actions-bar");
+        if (barra) barra.remove();
+        paginasHtml.push('<section class="capitulo-pdf">' + conteudo.innerHTML + "</section>");
+      }
+    }
+
+    const janelaPrint = window.open("", "_blank");
+    if (!janelaPrint) {
+      alert("Permita pop-ups no navegador para gerar o PDF completo do manual.");
+      descEl.textContent = textoOriginal;
+      return;
+    }
+
+    janelaPrint.document.write(
+      '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">' +
+        "<title>Manual MAIA - Completo (CGE/MG)</title>" +
+        "<style>" +
+        "body { font-family: Georgia, serif; color: #18181b; line-height: 1.65; padding: 30px 45px; font-size: 11pt; }" +
+        "h1 { font-size: 18pt; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-top: 0; page-break-after: avoid; }" +
+        "h2, h3 { page-break-after: avoid; }" +
+        "mark { background: transparent !important; }" +
+        "table { border-collapse: collapse; width: 100%; margin: 14px 0; }" +
+        "td { border-left: 2px solid #cbd5e1; padding: 4px 14px; }" +
+        "blockquote { border-left: 2px solid #cbd5e1; padding-left: 14px; margin: 14px 0; }" +
+        "a { color: #dc2626; text-decoration: underline; }" +
+        ".capitulo-pdf { page-break-after: always; }" +
+        ".capitulo-pdf:last-child { page-break-after: auto; }" +
+        "</style></head><body>" +
+        paginasHtml.join("") +
+        "<script>window.onload = function() { setTimeout(function() { window.print(); }, 400); };</script>" +
+        "</body></html>"
+    );
+    janelaPrint.document.close();
+  } catch (e) {
+    alert("Não foi possível reunir todos os capítulos automaticamente. Tente novamente.");
+  } finally {
+    descEl.textContent = textoOriginal;
+  }
+}
+
+function inserirBotaoAcoesPagina() {
+  const contentInner = document.querySelector(".md-content__inner");
+  if (!contentInner || document.querySelector(".maia-page-actions-bar")) return;
+
+  const bar = document.createElement("div");
+  bar.className = "maia-page-actions-bar";
+
+  bar.innerHTML =
+    '<div class="maia-split-btn">' +
+      '<button type="button" class="maia-split-btn__main" id="maia-btn-copy-quick">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+        '<span id="maia-copy-label">Copiar</span>' +
+      "</button>" +
+      '<button type="button" class="maia-split-btn__toggle" id="maia-btn-dropdown-toggle" aria-label="Mais opções">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>' +
+      "</button>" +
+    "</div>" +
+    '<div class="maia-actions-dropdown" id="maia-actions-dropdown">' +
+      '<button type="button" class="maia-dropdown-item" id="maia-opt-copy">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+        '<div class="maia-dropdown-item__text">' +
+          '<span class="maia-dropdown-item__title">Copiar página</span>' +
+          '<span class="maia-dropdown-item__desc">Copiar todo o texto desta página aberta</span>' +
+        "</div>" +
+      "</button>" +
+      '<div class="maia-dropdown-divider"></div>' +
+      '<button type="button" class="maia-dropdown-item" id="maia-opt-pdf-page">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' +
+        '<div class="maia-dropdown-item__text">' +
+          '<span class="maia-dropdown-item__title">Exportar PDF da página</span>' +
+          '<span class="maia-dropdown-item__desc">Salvar ou imprimir apenas este capítulo</span>' +
+        "</div>" +
+      "</button>" +
+      '<button type="button" class="maia-dropdown-item" id="maia-opt-pdf-full">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
+        '<div class="maia-dropdown-item__text">' +
+          '<span class="maia-dropdown-item__title">Exportar PDF do manual completo</span>' +
+          '<span class="maia-dropdown-item__desc" id="maia-full-pdf-desc">Baixar o Manual MAIA na íntegra</span>' +
+        "</div>" +
+      "</button>" +
+    "</div>";
+
+  contentInner.insertBefore(bar, contentInner.firstChild);
+
+  const dropdown = bar.querySelector("#maia-actions-dropdown");
+  const toggleBtn = bar.querySelector("#maia-btn-dropdown-toggle");
+  const copyQuickBtn = bar.querySelector("#maia-btn-copy-quick");
+  const copyLabel = bar.querySelector("#maia-copy-label");
+  const optCopy = bar.querySelector("#maia-opt-copy");
+  const optPdfPage = bar.querySelector("#maia-opt-pdf-page");
+  const optPdfFull = bar.querySelector("#maia-opt-pdf-full");
+  const fullPdfDesc = bar.querySelector("#maia-full-pdf-desc");
+
+  copyQuickBtn.addEventListener("click", function () {
+    copiarConteudoPagina(copyLabel);
+  });
+
+  toggleBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    dropdown.classList.toggle("is-open");
+  });
+
+  optCopy.addEventListener("click", function () {
+    copiarConteudoPagina(copyLabel);
+    dropdown.classList.remove("is-open");
+  });
+
+  optPdfPage.addEventListener("click", function () {
+    dropdown.classList.remove("is-open");
+    exportarPdfPaginaAtual();
+  });
+
+  optPdfFull.addEventListener("click", function () {
+    dropdown.classList.remove("is-open");
+    exportarPdfManualCompleto(fullPdfDesc);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!bar.contains(e.target)) {
+      dropdown.classList.remove("is-open");
+    }
+  });
 }
 
 function aplicarAjustesMaia() {
@@ -87,26 +246,20 @@ function aplicarAjustesMaia() {
     }
   });
 
-  // 4. Monta o rodapé com o Brasão de Minas Gerais e o ano atual
+  // 4. Monta o rodapé branco e vermelho somente com o ano atual
   const footerMetaInner = document.querySelector(".md-footer-meta__inner");
   if (footerMetaInner && !document.querySelector(".maia-custom-footer")) {
     const anoAtual = new Date().getFullYear();
     const footerDiv = document.createElement("div");
     footerDiv.className = "maia-custom-footer";
-    footerDiv.innerHTML =
-      '<img id="maia-footer-logo" alt="Estado de Minas Gerais" style="visibility:hidden;" />' +
-      '<span class="maia-custom-footer-year">© ' + anoAtual + '</span>';
+    footerDiv.textContent = "© " + anoAtual;
     footerMetaInner.appendChild(footerDiv);
-
-    obterBrasaoEstado(function (url) {
-      const logoImg = document.getElementById("maia-footer-logo");
-      if (logoImg && url) {
-        logoImg.src = url;
-        logoImg.style.visibility = "visible";
-      }
-    });
   }
 
+  // 5. Insere o botão de Copiar e Exportar PDF no topo da página
+  inserirBotaoAcoesPagina();
+
+  // 6. Ajusta a altura do menu lateral até o rodapé
   ajustarAlturaMenuLateral();
 }
 
