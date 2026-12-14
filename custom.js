@@ -11,13 +11,14 @@ function ajustarAlturaMenuLateral() {
     return;
   }
 
-  const headerHeight = header ? header.getBoundingClientRect().height : 48;
+  const headerHeight = header ? Math.round(header.getBoundingClientRect().height) : 48;
   sidebarInner.style.top = headerHeight + "px";
 
   if (footerMeta) {
-    const footerTop = footerMeta.getBoundingClientRect().top;
-    if (footerTop < window.innerHeight) {
-      sidebarInner.style.bottom = Math.max(0, window.innerHeight - footerTop) + "px";
+    const footerRect = footerMeta.getBoundingClientRect();
+    if (footerRect.top < window.innerHeight) {
+      const distanciaInferior = Math.max(0, Math.round(window.innerHeight - footerRect.top));
+      sidebarInner.style.bottom = distanciaInferior + "px";
       return;
     }
   }
