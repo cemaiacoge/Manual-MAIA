@@ -27,7 +27,7 @@ body,
   color: #18181b !important;
   border-bottom: 1px solid var(--gitbook-border);
   box-shadow: none !important;
-  z-index: 10;
+  z-index: 20;
 }
 
 .md-header__inner {
@@ -93,7 +93,7 @@ body,
   color: #64748b !important;
 }
 
-/* 3. LAYOUT DE TELA CHEIA: MENU COLADO À ESQUERDA ATÉ A LINHA DO FOOTER */
+/* 3. LAYOUT DE TELA CHEIA: MENU FIXO NA ESQUERDA ATÉ O RODAPÉ */
 .md-grid {
   max-width: 100% !important;
   margin-left: 0 !important;
@@ -108,23 +108,36 @@ body,
 
 @media screen and (min-width: 76.25em) {
   .md-sidebar--primary {
-    width: 15.5rem !important;
+    width: 16rem !important;
+    flex-shrink: 0 !important;
     padding: 0 !important;
   }
 
-  .md-sidebar--primary .md-sidebar__scrollwrap {
-    background-color: #ffffff;
-    border-right: 1px solid var(--gitbook-border);
-    border-top: none;
-    border-bottom: none;
-    border-left: none;
-    border-radius: 0 !important;
-    padding: 16px 10px 24px 12px;
-    margin: 0 !important;
-    height: calc(100vh - 48px);
-    max-height: none !important;
-    overflow-y: auto;
+  /* Destrava o contêiner interno do MkDocs Material */
+  .md-sidebar--primary .md-sidebar__inner {
+    position: fixed !important;
+    top: 48px !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 16rem !important;
+    height: auto !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    border-right: 1px solid var(--gitbook-border) !important;
     box-shadow: 2px 0 8px rgba(8, 119, 162, 0.03);
+    z-index: 10;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 16px 10px 24px 12px !important;
+    overflow-y: auto !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
   }
 }
 
@@ -157,8 +170,8 @@ body,
 
 /* 4. ÁREA DE LEITURA EXPANDIDA OCUPANDO TODO O RESTANTE DA TELA */
 .md-content {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
 }
 
 .md-content__inner {
@@ -254,132 +267,4 @@ body,
 }
 
 /* 6. CITAÇÕES E TABELAS INVISÍVEIS DO GITBOOK */
-.md-typeset blockquote {
-  border-left: 2px solid #cbd5e1;
-  color: #27272a;
-  padding: 2px 0 2px 20px;
-  margin: 20px 0;
-  background: transparent;
-}
-
-.md-typeset table:not([class]) {
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  margin: 20px 0;
-}
-
-.md-typeset table:not([class]) th {
-  display: none;
-}
-
-.md-typeset table:not([class]) td {
-  border: none !important;
-  border-left: 2px solid #cbd5e1 !important;
-  padding: 4px 0 4px 20px !important;
-  color: #27272a;
-  font-size: 0.85rem;
-  line-height: 1.7;
-}
-
-.md-typeset table:not([class]) td:first-child:empty {
-  display: none;
-}
-
-/* 7. CAIXAS DE REFERÊNCIAS / NOTAS */
-.md-typeset .admonition,
-.md-typeset details {
-  background-color: #f4f7fa !important;
-  border: none !important;
-  border-radius: 10px;
-  box-shadow: none !important;
-  padding: 14px 18px;
-  color: #475569;
-  font-size: 0.82rem;
-}
-
-/* 8. BOTÕES ANTERIOR / PRÓXIMO ALINHADOS À ÁREA DE TEXTO */
-.md-footer {
-  background-color: var(--gitbook-bg-blue) !important;
-  color: #18181b !important;
-  position: relative;
-  z-index: 5;
-}
-
-.md-footer__inner {
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 8px 20px 36px calc(15.5rem + 20px) !important;
-  gap: 16px;
-}
-
-@media screen and (max-width: 76.24em) {
-  .md-footer__inner {
-    padding: 8px 16px 36px 16px !important;
-  }
-}
-
-.md-footer__link {
-  background-color: #ffffff;
-  border: 1px solid var(--gitbook-border);
-  border-radius: 10px;
-  padding: 14px 18px;
-  color: #18181b !important;
-  transition: border-color 0.15s ease;
-}
-
-.md-footer__link:hover {
-  border-color: var(--gitbook-teal);
-  opacity: 1;
-}
-
-.md-footer__direction {
-  color: #64748b;
-  font-size: 0.7rem;
-}
-
-.md-footer__title {
-  color: #18181b;
-  font-weight: 600;
-  font-size: 0.82rem;
-}
-
-/* Barra de rodapé inferior com brasão de MG e ano */
-.md-footer-meta {
-  background-color: #ffffff !important;
-  border-top: 1px solid var(--gitbook-border);
-  color: #475569 !important;
-}
-
-.md-footer-meta__inner {
-  max-width: 100% !important;
-  padding: 18px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.md-copyright {
-  display: none;
-}
-
-.maia-custom-footer {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.78rem;
-  color: #475569;
-}
-
-.maia-custom-footer img {
-  height: 46px;
-  width: auto;
-}
-
-.maia-custom-footer-year {
-  margin: 0 auto;
-  padding-right: 46px;
-  font-weight: 500;
-}
+.
