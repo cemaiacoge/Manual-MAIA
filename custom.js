@@ -30,13 +30,17 @@ function obterBrasaoEstado(callback) {
 
 function ajustarAlturaMenuLateral() {
   const scrollwrap = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
-  const footer = document.querySelector(".md-footer");
-  if (!scrollwrap || !footer || window.innerWidth < 1220) return;
+  const header = document.querySelector(".md-header");
+  const footerMeta = document.querySelector(".md-footer-meta");
+  if (!scrollwrap || window.innerWidth < 1220) {
+    if (scrollwrap) scrollwrap.style.height = "";
+    return;
+  }
 
-  const topOffset = 60; // Altura da barra superior + margem
-  const footerTop = footer.getBoundingClientRect().top;
-  const limiteInferior = Math.min(window.innerHeight - 12, footerTop - 12);
-  const alturaDisponivel = Math.max(200, limiteInferior - topOffset);
+  const headerBottom = header ? header.getBoundingClientRect().bottom : 48;
+  const footerMetaTop = footerMeta ? footerMeta.getBoundingClientRect().top : window.innerHeight;
+  const limiteInferior = Math.min(window.innerHeight, footerMetaTop);
+  const alturaDisponivel = Math.max(250, limiteInferior - headerBottom);
 
   scrollwrap.style.height = alturaDisponivel + "px";
 }
