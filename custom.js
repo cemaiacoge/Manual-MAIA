@@ -7,23 +7,23 @@ function ajustarAlturaMenuLateral() {
 
   if (window.innerWidth < 1220) {
     sidebarInner.style.top = "";
-    sidebarInner.style.bottom = "";
+    sidebarInner.style.height = "";
     return;
   }
 
-  const headerHeight = header ? Math.round(header.getBoundingClientRect().height) : 48;
-  sidebarInner.style.top = headerHeight + "px";
+  const headerBottom = header ? Math.round(header.getBoundingClientRect().bottom) : 48;
+  let limiteInferior = window.innerHeight;
 
   if (footerMeta) {
-    const footerRect = footerMeta.getBoundingClientRect();
-    if (footerRect.top < window.innerHeight) {
-      const distanciaInferior = Math.max(0, Math.round(window.innerHeight - footerRect.top));
-      sidebarInner.style.bottom = distanciaInferior + "px";
-      return;
+    const footerTop = Math.round(footerMeta.getBoundingClientRect().top);
+    if (footerTop < window.innerHeight) {
+      limiteInferior = footerTop;
     }
   }
 
-  sidebarInner.style.bottom = "0px";
+  const altura = Math.max(180, limiteInferior - headerBottom);
+  sidebarInner.style.top = headerBottom + "px";
+  sidebarInner.style.height = altura + "px";
 }
 
 function copiarConteudoPagina(botaoTitulo) {
