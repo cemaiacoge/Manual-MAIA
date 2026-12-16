@@ -613,3 +613,16 @@ body,
     max-width: 100% !important;
   }
 }
+
+/* Oculta o cabeçalho/rótulo "MAIA" logo abaixo do logo no menu lateral */
+.md-sidebar--primary .md-nav--primary > .md-nav__title,
+.md-sidebar--primary .md-nav--primary > .md-nav__source,
+.md-sidebar--primary .md-nav__title[for] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
