@@ -234,6 +234,9 @@ function inserirBotaoAcoesPagina() {
 }
 
 function aplicarAjustesMaia() {
+  // 0. Remove o rótulo "MAIA" extra no topo do menu lateral
+  limparTituloTopoMenuLateral();
+
   // 1. Insere o e-mail clicável na barra superior
   const headerInner = document.querySelector(".md-header__inner");
   const searchBox = document.querySelector(".md-search");
