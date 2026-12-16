@@ -1,5 +1,6 @@
 function ajustarAlturaMenuLateral() {
   const sidebarInner = document.querySelector(".md-sidebar--primary .md-sidebar__inner");
+  const scrollwrap = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
   const header = document.querySelector(".md-header");
   const footerMeta = document.querySelector(".md-footer-meta");
 
@@ -21,9 +22,14 @@ function ajustarAlturaMenuLateral() {
     }
   }
 
-  const altura = Math.max(1800, limiteInferior - headerBottom);
+  const altura = Math.max(160, limiteInferior - headerBottom);
   sidebarInner.style.top = headerBottom + "px";
   sidebarInner.style.height = altura + "px";
+
+  if (scrollwrap) {
+    scrollwrap.style.overflowY = "auto";
+    scrollwrap.style.height = "100%";
+  }
 }
 
 function copiarConteudoPagina(botaoTitulo) {
