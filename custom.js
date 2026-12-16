@@ -1,3 +1,17 @@
+function limparTituloTopoMenuLateral() {
+  const navPrimary = document.querySelector(".md-sidebar--primary .md-nav--primary");
+  if (!navPrimary) return;
+
+  navPrimary.querySelectorAll(":scope > .md-nav__title, :scope > .md-nav__source").forEach(function (el) {
+    el.remove();
+  });
+
+  const primeiroLink = navPrimary.querySelector(":scope > .md-nav__list > .md-nav__item:first-child > label.md-nav__link");
+  if (primeiroLink && primeiroLink.textContent.trim().toUpperCase() === "MAIA") {
+    primeiroLink.remove();
+  }
+}
+
 function ajustarAlturaMenuLateral() {
   const sidebarInner = document.querySelector(".md-sidebar--primary .md-sidebar__inner");
   const scrollwrap = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
