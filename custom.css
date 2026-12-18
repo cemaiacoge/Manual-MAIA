@@ -91,7 +91,7 @@ body,
   }
 }
 
-/* Menu lateral: deixa o MkDocs Material controlar o layout e a rolagem */
+/* Menu lateral: comportamento nativo do MkDocs Material */
 .md-sidebar--primary .md-nav {
   font-size: 0.8rem;
   line-height: 1.45;
@@ -172,7 +172,7 @@ body.maia-home-page .md-typeset h1::before {
   color: var(--maia-red-hover);
 }
 
-/* Citações e tabelas sem borda pesada */
+/* Citações sem borda pesada */
 .md-typeset blockquote {
   border-left: 2px solid #cbd5e1;
   color: #27272a;
@@ -285,16 +285,50 @@ body.maia-home-page .md-typeset h1::before {
   background-color: #e2e8f0;
 }
 
-/* Rodapé claro com linha vermelha fina */
+/* =========================================================
+   RODAPÉ: BOTÕES ANTERIOR / PRÓXIMO MEIO A MEIO (50% / 50%)
+   ========================================================= */
+.md-footer-nav__inner,
+.md-footer__inner:has(.md-footer__link) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+  padding: 16px 0 !important;
+}
+
 .md-footer__link {
   background-color: var(--maia-surface) !important;
   color: #18181b !important;
   border: 1px solid var(--maia-border) !important;
   border-radius: 10px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
 .md-footer__link:hover {
   border-color: var(--maia-red) !important;
+}
+
+.md-footer__link--prev {
+  grid-column: 1;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+.md-footer__link--next {
+  grid-column: 2;
+  justify-content: flex-end !important;
+  text-align: right !important;
+}
+
+.md-footer__link--next:only-child {
+  grid-column: 2;
 }
 
 .md-footer__direction {
@@ -306,6 +340,26 @@ body.maia-home-page .md-typeset h1::before {
   color: #18181b !important;
 }
 
+@media screen and (min-width: 76.25em) {
+  .md-footer .md-footer__inner:has(.md-footer__link) {
+    margin-left: calc(12rem + 16px);
+    max-width: calc(100% - 12rem - 16px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .md-footer-nav__inner,
+  .md-footer__inner:has(.md-footer__link) {
+    grid-template-columns: 1fr !important;
+  }
+
+  .md-footer__link--prev,
+  .md-footer__link--next {
+    grid-column: auto;
+  }
+}
+
+/* Rodapé inferior com linha vermelha fina */
 .md-footer-meta {
   background-color: var(--maia-surface) !important;
   border-top: 2px solid var(--maia-red) !important;
@@ -323,6 +377,7 @@ body.maia-home-page .md-typeset h1::before {
   font-weight: 600;
 }
 
+/* Impressão / Exportação de PDF */
 @media print {
   .md-header,
   .md-sidebar,
