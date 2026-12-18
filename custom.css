@@ -141,23 +141,22 @@ body,
 }
 
 @media screen and (min-width: 76.25em) {
-  /* Coluna do menu: largura fixa, igual à do menu fixo, e animada ao recolher */
   .md-sidebar--primary {
     width: var(--maia-sidebar-width);
-    flex-shrink: 0;
+    flex: 0 0 var(--maia-sidebar-width);
     transition: width 0.25s ease;
   }
 
   .md-sidebar--primary .md-sidebar__inner {
-    position: fixed;
+    position: sticky;
     top: 48px;
-    left: 0;
     width: var(--maia-sidebar-width);
     height: calc(100vh - 48px);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    transition: transform 0.25s ease, visibility 0s linear 0s;
+    overflow: visible;
+    transform: none;
+    visibility: visible;
   }
 
   .md-sidebar--primary .md-sidebar__scrollwrap {
@@ -177,20 +176,20 @@ body,
     overflow: visible !important;
   }
 
-  /* Menu RECOLHIDO: a coluna some e a leitura ocupa a largura toda */
   html.maia-sidebar-collapsed .md-sidebar--primary {
     width: 0;
+    flex: 0 0 0;
+    overflow: hidden;
   }
 
   html.maia-sidebar-collapsed .md-sidebar--primary .md-sidebar__inner {
-    transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    display: none;
   }
 
   html.maia-sidebar-collapsed .md-footer__inner {
     padding-left: 20px !important;
   }
+}
 
   /* Botão no cabeçalho */
   .maia-sidebar-toggle {
