@@ -149,36 +149,23 @@ body,
 
   .md-sidebar--primary .md-sidebar__inner {
     position: sticky;
-    top: 56px; /* ajuste fino alinhado ao header */
+    top: 56px;
     width: var(--maia-sidebar-width);
     height: calc(100vh - 56px);
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding-top: 0 !important;
-    margin-top: 0 !important;
+    display: block;
+    overflow: visible;
   }
 
   .md-sidebar--primary .md-sidebar__scrollwrap {
-    flex: 1 1 auto;
-    min-height: 0;
-    height: auto;
-    max-height: 100%;
+    height: 100%;
+    max-height: calc(100vh - 56px);
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-gutter: stable;
-    padding-top: 8px;
-    padding-right: 6px;
+    padding: 12px 6px 24px 0;
   }
 
-  .md-sidebar--primary .md-nav--primary {
-    display: block;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
+  .md-sidebar--primary .md-nav,
   .md-sidebar--primary .md-nav__list {
     height: auto !important;
     max-height: none !important;
@@ -193,10 +180,6 @@ body,
 
   html.maia-sidebar-collapsed .md-sidebar--primary .md-sidebar__inner {
     display: none;
-  }
-
-  html.maia-sidebar-collapsed .md-footer__inner {
-    padding-left: 20px !important;
   }
 }
 
