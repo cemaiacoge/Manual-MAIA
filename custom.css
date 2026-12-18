@@ -144,25 +144,27 @@ body,
   .md-sidebar--primary {
     width: var(--maia-sidebar-width);
     flex: 0 0 var(--maia-sidebar-width);
-    transition: width 0.25s ease;
+    align-self: flex-start;
   }
 
   .md-sidebar--primary .md-sidebar__inner {
     position: sticky;
     top: 56px;
     width: var(--maia-sidebar-width);
-    height: calc(100vh - 56px);
-    display: block;
-    overflow: visible;
+    max-height: calc(100vh - 56px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .md-sidebar--primary .md-sidebar__scrollwrap {
-    height: 100%;
-    max-height: calc(100vh - 56px);
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+    overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    padding: 12px 6px 24px 0;
+    padding-bottom: 32px;
   }
 
   .md-sidebar--primary .md-nav,
@@ -171,6 +173,7 @@ body,
     max-height: none !important;
     overflow: visible !important;
   }
+}
 
   html.maia-sidebar-collapsed .md-sidebar--primary {
     width: 0;
