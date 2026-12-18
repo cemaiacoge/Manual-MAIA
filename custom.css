@@ -93,7 +93,11 @@ body,
   color: #64748b !important;
 }
 
-/* 3. LAYOUT DE TELA CHEIA: MENU LATERAL COM BARRA DE ROLAGEM PRÓPRIA */
+/* 3. LAYOUT DE TELA CHEIA: MENU LATERAL COM BARRA DE ROLAGEM PRÓPRIA E RECOLHÍVEL */
+:root {
+  --maia-sidebar-width: 17.5rem;
+}
+
 .md-grid {
   max-width: 100% !important;
   margin-left: 0 !important;
@@ -106,16 +110,54 @@ body,
   padding-right: 20px;
 }
 
+/* Barra de rolagem do menu (vale no desktop e na gaveta do celular) */
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #9aa7b2 #eef3f7;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar {
+  width: 8px;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-track {
+  background: #eef3f7;
+  border-radius: 8px;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+  background: #9aa7b2;
+  border-radius: 8px;
+  border: 2px solid #eef3f7;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
+  background: var(--gitbook-teal);
+}
+
+/* Botão que recolhe/expande o menu (só aparece no desktop) */
+.maia-sidebar-toggle {
+  display: none;
+}
+
 @media screen and (min-width: 76.25em) {
+  /* Coluna do menu: largura fixa, igual à do menu fixo, e animada ao recolher */
+  .md-sidebar--primary {
+    width: var(--maia-sidebar-width);
+    flex-shrink: 0;
+    transition: width 0.25s ease;
+  }
+
   .md-sidebar--primary .md-sidebar__inner {
     position: fixed;
     top: 48px;
     left: 0;
-    width: 17.5rem;
+    width: var(--maia-sidebar-width);
     height: calc(100vh - 48px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0s;
   }
 
   .md-sidebar--primary .md-sidebar__scrollwrap {
@@ -128,64 +170,68 @@ body,
     padding-right: 6px;
   }
 
-  /* Estilo da barra de rolagem (Chrome, Edge, Safari) */
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-track {
-    background: #f1f5f9;
-    border-radius: 8px;
-  }
-
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
-    background: #94a3b8;
-    border-radius: 8px;
-  }
-
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
-    background: #0877a2;
-  }
-
-  /* Firefox */
-  .md-sidebar--primary .md-sidebar__scrollwrap {
-    scrollbar-width: thin;
-    scrollbar-color: #94a3b8 #f1f5f9;
-  }
-}
-
-  /* Barra de rolagem própria visível no menu lateral (Chrome, Edge, Safari) */
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-track {
-    background: #eef3f7;
-    border-radius: 8px;
-    margin: 4px 0;
-  }
-
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
-    background: #9aa7b2;
-    border-radius: 8px;
-    border: 2px solid #eef3f7;
-  }
-
-  .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
-    background: #6c7a86;
-  }
-
-  /* Firefox */
-  .md-sidebar--primary .md-sidebar__scrollwrap {
-    scrollbar-width: thin;
-    scrollbar-color: #9aa7b2 #eef3f7;
-  }
-
   .md-sidebar--primary .md-nav,
   .md-sidebar--primary .md-nav__list {
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+  }
+
+  /* Menu RECOLHIDO: a coluna some e a leitura ocupa a largura toda */
+  html.maia-sidebar-collapsed .md-sidebar--primary {
+    width: 0;
+  }
+
+  html.maia-sidebar-collapsed .md-sidebar--primary .md-sidebar__inner {
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  html.maia-sidebar-collapsed .md-footer__inner {
+    padding-left: 20px !important;
+  }
+
+  /* Botão no cabeçalho */
+  .maia-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin: 0 6px 0 2px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #475569;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .maia-sidebar-toggle:hover,
+  .maia-sidebar-toggle:focus-visible {
+    background-color: #f1f5f9;
+    color: var(--gitbook-teal);
+  }
+
+  .maia-sidebar-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Seta aponta para a esquerda (recolher) ou para a direita (expandir) */
+  .maia-sidebar-toggle .maia-ico-open {
+    display: none;
+  }
+
+  html.maia-sidebar-collapsed .maia-sidebar-toggle .maia-ico-close {
+    display: none;
+  }
+
+  html.maia-sidebar-collapsed .maia-sidebar-toggle .maia-ico-open {
+    display: inline;
   }
 }
 
@@ -500,7 +546,7 @@ body,
 .md-footer__inner {
   max-width: 100% !important;
   margin: 0 !important;
-  padding: 6px 20px 28px calc(16rem + 20px) !important;
+  padding: 6px 20px 28px calc(var(--maia-sidebar-width) + 20px) !important;
   display: flex !important;
   align-items: stretch !important;
   justify-content: flex-end !important;
@@ -606,6 +652,7 @@ body,
   .md-sidebar,
   .md-footer,
   .maia-page-actions-bar,
+  .maia-sidebar-toggle,
   .md-top {
     display: none !important;
   }
