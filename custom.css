@@ -1,64 +1,88 @@
 /* =========================================================
-   TEMA SIMPLES - MANUAL MAIA (CGE/MG)
+   TEMA MANUAL MAIA (CGE/MG) - ESTILO GITBOOK / REFERÊNCIA
    ========================================================= */
 
 :root {
-  --md-primary-fg-color: #ff091a;
-  --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: #ff091a;
-  --maia-red: #ff091a;
-  --maia-blue-bg: rgba(8, 119, 162, 0.14);
-  --maia-border: rgba(8, 119, 162, 0.25);
+  --md-primary-fg-color: #ffffff;
+  --md-primary-bg-color: #18181b;
+  --md-accent-fg-color: #0877a2;
+  --md-default-fg-color: #18181b;
+
+  --maia-red: #dc2626;
+  --maia-red-hover: #b91c1c;
+  --maia-teal: #0877a2;
+  --maia-nav-text: #475569;
+  --maia-bg-ice: #f2f7fb;
+  --maia-surface: #ffffff;
+  --maia-border: #dce6ef;
+  --maia-search-bg: #f8fafc;
 }
 
-/* Fundo geral azul semitransparente */
+/* Fundo geral azul-gelo suave */
 body,
 .md-container,
 .md-main,
 .md-footer {
-  background-color: var(--maia-blue-bg) !important;
+  background-color: var(--maia-bg-ice) !important;
 }
 
-/* Barra superior vermelha */
+/* Barra superior branca limpa */
 .md-header,
 .md-tabs {
-  background-color: var(--maia-red) !important;
-  color: #ffffff !important;
+  background-color: var(--maia-surface) !important;
+  color: #18181b !important;
+  border-bottom: 1px solid var(--maia-border);
   box-shadow: none !important;
 }
 
 .md-header__title,
-.md-header__button,
-.md-search__icon,
-.md-search__input::placeholder {
-  color: #ffffff !important;
+.md-header__button {
+  color: #18181b !important;
 }
 
+.md-header__button.md-logo {
+  color: var(--maia-red) !important;
+}
+
+/* Caixa de busca discreta no topo */
 .md-search__form {
-  background-color: rgba(255, 255, 255, 0.18) !important;
-  border-radius: 6px;
+  background-color: var(--maia-search-bg) !important;
+  border: 1px solid var(--maia-border);
+  border-radius: 8px;
+  height: 36px;
 }
 
 .md-search__input {
-  color: #ffffff !important;
+  color: #18181b !important;
+  font-size: 0.8rem;
 }
 
-/* Caixa de e-mail na barra superior */
+.md-search__input::placeholder,
+.md-search__icon {
+  color: #64748b !important;
+}
+
+/* E-mail discreto na barra superior */
 .maia-support-box {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   margin-right: 12px;
-  padding: 4px 10px;
-  background-color: #ffffff;
-  border-radius: 6px;
-  font-size: 0.78rem;
+  padding: 5px 11px;
+  background-color: #f0f7fb;
+  border: 1px solid #d5e6f2;
+  border-radius: 8px;
+  font-size: 0.76rem;
   white-space: nowrap;
 }
 
 .maia-support-box a {
-  color: var(--maia-red) !important;
+  color: var(--maia-teal) !important;
   font-weight: 600;
   text-decoration: none;
+}
+
+.maia-support-box a:hover {
+  text-decoration: underline;
 }
 
 @media screen and (max-width: 960px) {
@@ -67,47 +91,223 @@ body,
   }
 }
 
-/* Menu lateral: comportamento original do MkDocs Material */
-.md-sidebar--primary .md-nav__link:hover,
-.md-sidebar--primary .md-nav__link--active,
-.md-sidebar--primary .md-nav__item--active > .md-nav__link {
-  color: var(--maia-red) !important;
-  font-weight: 600;
+/* Menu lateral: deixa o MkDocs Material controlar o layout e a rolagem */
+.md-sidebar--primary .md-nav {
+  font-size: 0.8rem;
+  line-height: 1.45;
 }
 
-/* Card de leitura */
-.md-content__inner {
-  background-color: #ffffff;
-  border: 1px solid var(--maia-border);
-  border-radius: 10px;
-  padding: 24px 36px 40px;
+.md-sidebar--primary .md-nav__link {
+  color: var(--maia-nav-text);
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
 }
 
-/* Links dentro do texto */
-.md-typeset a {
+.md-sidebar--primary .md-nav__link:hover {
   color: var(--maia-red);
 }
 
-/* Botões Anterior / Próximo em vermelho */
-.md-footer__link {
-  background-color: var(--maia-red) !important;
-  color: #ffffff !important;
+.md-sidebar--primary .md-nav__link--active,
+.md-sidebar--primary .md-nav__item--active > .md-nav__link {
+  color: var(--maia-red) !important;
+  font-weight: 700;
+  border-left: 2px solid var(--maia-red);
+}
+
+/* Scrollbar discreta do menu lateral */
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar {
+  width: 6px;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* Card branco principal de leitura */
+.md-content__inner {
+  background-color: var(--maia-surface);
+  border: 1px solid var(--maia-border);
+  border-radius: 12px;
+  padding: 28px 44px 44px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+@media screen and (max-width: 76.24em) {
+  .md-content__inner {
+    padding: 20px 20px 32px;
+  }
+}
+
+/* Títulos e destaques tipográficos */
+.md-typeset h1 {
+  color: #18181b;
+  border-bottom: 1px solid var(--maia-border);
+  padding-bottom: 0.7rem;
+}
+
+body.maia-home-page .md-typeset h1::before {
+  content: "⌂ ";
+  color: var(--maia-teal);
+}
+
+.maia-letter-heading,
+.maia-letter-heading * {
+  color: var(--maia-teal) !important;
+}
+
+/* Links no texto em vermelho discreto */
+.md-typeset a {
+  color: var(--maia-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.md-typeset a:hover {
+  color: var(--maia-red-hover);
+}
+
+/* Citações e tabelas sem borda pesada */
+.md-typeset blockquote {
+  border-left: 2px solid #cbd5e1;
+  color: #27272a;
+  background: transparent;
+}
+
+/* Botões Copiar / PDF */
+.maia-page-actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.maia-split-btn {
+  display: inline-flex;
+  background-color: var(--maia-surface);
+  border: 1px solid var(--maia-border);
   border-radius: 8px;
+  overflow: hidden;
+}
+
+.maia-split-btn__main,
+.maia-split-btn__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.maia-split-btn__toggle {
+  padding: 6px 8px;
+  border-left: 1px solid var(--maia-border);
+}
+
+.maia-split-btn__main:hover,
+.maia-split-btn__toggle:hover {
+  background-color: #f8fafc;
+  color: var(--maia-teal);
+}
+
+.maia-split-btn svg,
+.maia-dropdown-item svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.maia-actions-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 280px;
+  padding: 6px;
+  background-color: var(--maia-surface);
+  border: 1px solid var(--maia-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.maia-actions-dropdown.is-open {
+  display: block;
+}
+
+.maia-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.maia-dropdown-item:hover {
+  background-color: #f1f5f9;
+}
+
+.maia-dropdown-item__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.maia-dropdown-item__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.maia-dropdown-item__desc {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.maia-dropdown-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background-color: #e2e8f0;
+}
+
+/* Rodapé claro com linha vermelha fina */
+.md-footer__link {
+  background-color: var(--maia-surface) !important;
+  color: #18181b !important;
+  border: 1px solid var(--maia-border) !important;
+  border-radius: 10px !important;
 }
 
 .md-footer__link:hover {
-  opacity: 0.92;
+  border-color: var(--maia-red) !important;
 }
 
-.md-footer__direction,
+.md-footer__direction {
+  color: #64748b !important;
+}
+
 .md-footer__title,
 .md-footer__button svg {
-  color: #ffffff !important;
+  color: #18181b !important;
 }
 
-/* Rodapé inferior */
 .md-footer-meta {
-  background-color: #ffffff !important;
+  background-color: var(--maia-surface) !important;
   border-top: 2px solid var(--maia-red) !important;
 }
 
@@ -119,104 +319,8 @@ body,
   width: 100%;
   text-align: center;
   color: var(--maia-red);
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
-/* Botões Copiar / PDF */
-.maia-page-actions-bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 12px;
-  position: relative;
-}
-
-.maia-split-btn {
-  display: inline-flex;
-  border: 1px solid var(--maia-border);
-  border-radius: 6px;
-  background: #ffffff;
-  overflow: hidden;
-}
-
-.maia-split-btn__main,
-.maia-split-btn__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  color: #18181b;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.maia-split-btn__toggle {
-  border-left: 1px solid var(--maia-border);
-}
-
-.maia-split-btn svg,
-.maia-dropdown-item svg {
-  width: 15px;
-  height: 15px;
-}
-
-.maia-actions-dropdown {
-  display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 40;
-  min-width: 260px;
-  padding: 6px;
-  background: #ffffff;
-  border: 1px solid var(--maia-border);
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-.maia-actions-dropdown.is-open {
-  display: block;
-}
-
-.maia-dropdown-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  width: 100%;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-}
-
-.maia-dropdown-item:hover {
-  background: rgba(8, 119, 162, 0.08);
-}
-
-.maia-dropdown-item__text {
-  display: flex;
-  flex-direction: column;
-}
-
-.maia-dropdown-item__title {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #18181b;
-}
-
-.maia-dropdown-item__desc {
-  font-size: 0.72rem;
-  color: #475569;
-}
-
-.maia-dropdown-divider {
-  height: 1px;
-  margin: 4px 0;
-  background: #e2e8f0;
 }
 
 @media print {
@@ -229,6 +333,7 @@ body,
 
   .md-content__inner {
     border: 0 !important;
+    box-shadow: none !important;
     padding: 0 !important;
   }
 }
