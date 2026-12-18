@@ -1,4 +1,4 @@
-/* Manual MAIA (CGE/MG) - Ajustes simples sem recuo lateral */
+/* Manual MAIA (CGE/MG) - Ajustes leves sem recuo customizado */
 (function () {
   "use strict";
 
@@ -167,6 +167,23 @@
 
   function aplicarAjustesMaia() {
     limparEstadoRecuoAntigo();
+
+    const path = window.location.pathname;
+    if (path.endsWith("/Manual-MAIA/") || path.endsWith("/Manual-MAIA/index.html")) {
+      document.body.classList.add("maia-home-page");
+    } else {
+      document.body.classList.remove("maia-home-page");
+    }
+
+    const headings = document.querySelectorAll(
+      ".md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-typeset h5, .md-typeset h6, .md-typeset p > strong:first-child"
+    );
+    headings.forEach(function (el) {
+      const text = el.textContent.trim();
+      if (/^[A-Za-z][\.\)\-]\s+/.test(text)) {
+        el.classList.add("maia-letter-heading");
+      }
+    });
 
     const headerInner = document.querySelector(".md-header__inner");
     const searchBox = document.querySelector(".md-search");
