@@ -87,7 +87,7 @@ function ajustarAlturaMenuLateral() {
 
   if (!sidebarInner) return;
 
-  if (window.innerWidth < 1220) {
+  if (window.innerWidth < 1220 || document.documentElement.classList.contains("maia-sidebar-collapsed")) {
     sidebarInner.style.top = "";
     sidebarInner.style.height = "";
     return;
@@ -103,13 +103,13 @@ function ajustarAlturaMenuLateral() {
     }
   }
 
-  const altura = Math.max(160, limiteInferior - headerBottom);
+  const altura = Math.max(240, limiteInferior - headerBottom);
   sidebarInner.style.top = headerBottom + "px";
   sidebarInner.style.height = altura + "px";
 
   if (scrollwrap) {
     scrollwrap.style.overflowY = "auto";
-    scrollwrap.style.height = "100%";
+    scrollwrap.style.maxHeight = altura + "px";
   }
 }
 
