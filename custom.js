@@ -1,3 +1,70 @@
+// ---------- Menu lateral recolhível ----------
+var MAIA_MENU_KEY = "maia-sidebar-collapsed";
+
+function lerEstadoMenu() {
+  try {
+    return localStorage.getItem(MAIA_MENU_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function salvarEstadoMenu(recolhido) {
+  try {
+    localStorage.setItem(MAIA_MENU_KEY, recolhido ? "1" : "0");
+  } catch (e) {
+    /* armazenamento bloqueado: segue sem lembrar a escolha */
+  }
+}
+
+function atualizarBotaoMenu() {
+  const btn = document.querySelector(".maia-sidebar-toggle");
+  if (!btn) return;
+  const recolhido = document.documentElement.classList.contains("maia-sidebar-collapsed");
+  const rotulo = recolhido ? "Expandir menu lateral" : "Recolher menu lateral";
+  btn.setAttribute("aria-expanded", String(!recolhido));
+  btn.setAttribute("aria-label", rotulo);
+  btn.setAttribute("title", rotulo);
+}
+
+function alternarMenuLateral() {
+  const recolhido = document.documentElement.classList.toggle("maia-sidebar-collapsed");
+  salvarEstadoMenu(recolhido);
+  atualizarBotaoMenu();
+  ajustarAlturaMenuLateral();
+}
+
+function inserirBotaoMenuLateral() {
+  const headerInner = document.querySelector(".md-header__inner");
+  if (!headerInner) return;
+
+  if (!document.querySelector(".maia-sidebar-toggle")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "maia-sidebar-toggle";
+    btn.setAttribute("aria-controls", "maia-menu-lateral");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="3" y="4" width="18" height="16" rx="2"/>' +
+        '<line x1="9" y1="4" x2="9" y2="20"/>' +
+        '<polyline class="maia-ico-close" points="16 9 13 12 16 15"/>' +
+        '<polyline class="maia-ico-open" points="13 9 16 12 13 15"/>' +
+      "</svg>";
+    btn.addEventListener("click", alternarMenuLateral);
+    headerInner.insertBefore(btn, headerInner.firstChild);
+  }
+
+  const sidebar = document.querySelector(".md-sidebar--primary");
+  if (sidebar && !sidebar.id) sidebar.id = "maia-menu-lateral";
+
+  atualizarBotaoMenu();
+}
+
+// Aplica o estado salvo o quanto antes, para o menu não "piscar" ao trocar de página
+if (lerEstadoMenu()) {
+  document.documentElement.classList.add("maia-sidebar-collapsed");
+}
+
 function limparTituloTopoMenuLateral() {
   const navPrimary = document.querySelector(".md-sidebar--primary .md-nav--primary");
   if (!navPrimary) return;
@@ -289,7 +356,10 @@ function aplicarAjustesMaia() {
   // 5. Insere o botão de Copiar e Exportar PDF no topo da página
   inserirBotaoAcoesPagina();
 
-  // 6. Ajusta a altura do menu lateral até o rodapé
+  // 6. Botão para recolher/expandir o menu lateral
+  inserirBotaoMenuLateral();
+
+  // 7. Ajusta a altura do menu lateral até o rodapé
   ajustarAlturaMenuLateral();
 }
 
