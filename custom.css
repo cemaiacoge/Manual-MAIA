@@ -391,11 +391,11 @@ body.maia-home-page .md-typeset h1::before {
     box-shadow: none !important;
     padding: 0 !important;
   }
+}
 
-   /* Esconde o título "MAIA" no topo do menu lateral */
-   .md-sidebar--primary .md-nav--primary > .md-nav__title,
-   .md-sidebar--primary .md-nav--primary > .md-nav__source,
-   .md-sidebar--primary .md-nav__title[for] {
-     display: none !important;
-   }
+/* Esconde o título "MAIA" no topo do menu lateral (na tela normal) */
+.md-sidebar--primary .md-nav--primary > .md-nav__title,
+.md-sidebar--primary .md-nav--primary > .md-nav__source,
+.md-sidebar--primary .md-nav__title[for] {
+  display: none !important;
 }
