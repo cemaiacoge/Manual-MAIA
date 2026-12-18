@@ -17,8 +17,9 @@
   --maia-border: #dce6ef;
   --maia-search-bg: #f8fafc;
 
-  /* Aumenta a largura útil do grid do MkDocs Material */
+  /* Largura útil do grid e respiro (~1 cm) entre blocos */
   --md-grid-fg-width: 96rem;
+  --maia-gap: 1rem;
 }
 
 /* Fundo geral azul-gelo suave */
@@ -94,9 +95,14 @@ body,
   }
 }
 
-/* Expansão da área principal de leitura */
+/* Expansão da área principal de leitura + respiro de ~1 cm */
 .md-grid {
   max-width: 96rem !important;
+}
+
+.md-main__inner {
+  padding-top: var(--maia-gap) !important;
+  gap: var(--maia-gap) !important;
 }
 
 @media screen and (min-width: 76.25em) {
@@ -107,6 +113,7 @@ body,
   .md-content {
     max-width: none !important;
     flex: 1 1 auto !important;
+    margin-left: var(--maia-gap) !important;
   }
 }
 
@@ -154,6 +161,7 @@ body,
   border: 1px solid var(--maia-border);
   border-radius: 12px;
   padding: 28px 52px 44px;
+  margin-top: 0 !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   max-width: none !important;
 }
@@ -312,7 +320,7 @@ body.maia-home-page .md-typeset h1::before {
 .md-footer__inner:has(.md-footer__link) {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 16px !important;
+  gap: var(--maia-gap) !important;
   width: 100% !important;
   padding: 16px 0 !important;
 }
@@ -362,8 +370,8 @@ body.maia-home-page .md-typeset h1::before {
 
 @media screen and (min-width: 76.25em) {
   .md-footer .md-footer__inner:has(.md-footer__link) {
-    margin-left: calc(15.5rem + 16px);
-    max-width: calc(100% - 15.5rem - 16px);
+    margin-left: calc(15.5rem + var(--maia-gap));
+    max-width: calc(100% - 15.5rem - var(--maia-gap));
   }
 }
 
