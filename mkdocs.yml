@@ -5,6 +5,8 @@ docs_dir: home
 theme:
   name: material
   language: pt-BR
+  logo: assets/logo.png
+  favicon: assets/logo.png
   font:
     text: Source Serif 4
     code: JetBrains Mono
