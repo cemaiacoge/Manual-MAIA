@@ -1,141 +1,179 @@
-/* Manual MAIA (CGE/MG) - Estilos personalizados */
+/* =========================================================
+   TEMA SIMPLES - MANUAL MAIA (CGE/MG)
+   ========================================================= */
 
 :root {
-  --maia-vermelho: #dc2626;
-  --maia-azul: #0877a2;
-  --maia-borda: #cbd5e1;
-  --maia-texto: #18181b;
+  --md-primary-fg-color: #ff091a;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #ff091a;
+  --maia-red: #ff091a;
+  --maia-blue-bg: rgba(8, 119, 162, 0.14);
+  --maia-border: rgba(8, 119, 162, 0.25);
 }
 
-/* Cabeçalho e botão recolher menu */
-.maia-sidebar-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-right: 0.5rem;
-  border: 1px solid var(--maia-borda);
-  border-radius: 0.375rem;
-  background: #ffffff;
-  color: var(--maia-texto);
-  cursor: pointer;
-  flex-shrink: 0;
+/* Fundo geral azul semitransparente */
+body,
+.md-container,
+.md-main,
+.md-footer {
+  background-color: var(--maia-blue-bg) !important;
 }
 
-.maia-sidebar-toggle svg {
-  width: 1.2rem;
-  height: 1.2rem;
+/* Barra superior vermelha */
+.md-header,
+.md-tabs {
+  background-color: var(--maia-red) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
 }
 
-html:not(.maia-sidebar-collapsed) .maia-ico-open,
-html.maia-sidebar-collapsed .maia-ico-close {
-  display: none;
+.md-header__title,
+.md-header__button,
+.md-search__icon,
+.md-search__input::placeholder {
+  color: #ffffff !important;
 }
 
+.md-search__form {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 6px;
+}
+
+.md-search__input {
+  color: #ffffff !important;
+}
+
+/* Caixa de e-mail na barra superior */
 .maia-support-box {
-  margin-left: auto;
-  margin-right: 0.75rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 0.375rem;
-  background: #f1f5f9;
-  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+  padding: 4px 10px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
 .maia-support-box a {
-  color: var(--maia-azul);
+  color: var(--maia-red) !important;
+  font-weight: 600;
   text-decoration: none;
+}
+
+@media screen and (max-width: 960px) {
+  .maia-support-box {
+    display: none;
+  }
+}
+
+/* Menu lateral: comportamento original do MkDocs Material */
+.md-sidebar--primary .md-nav__link:hover,
+.md-sidebar--primary .md-nav__link--active,
+.md-sidebar--primary .md-nav__item--active > .md-nav__link {
+  color: var(--maia-red) !important;
   font-weight: 600;
 }
 
-/* Menu lateral: garante altura útil e rolagem completa */
-.md-sidebar--primary .md-sidebar__scrollwrap {
-  overflow-y: auto;
+/* Card de leitura */
+.md-content__inner {
+  background-color: #ffffff;
+  border: 1px solid var(--maia-border);
+  border-radius: 10px;
+  padding: 24px 36px 40px;
 }
 
-.md-sidebar--primary .md-nav__list {
-  padding-bottom: 2rem;
+/* Links dentro do texto */
+.md-typeset a {
+  color: var(--maia-red);
 }
 
-/* Estado recolhido no desktop (evita ficar preso fora da tela em x: -242) */
-@media screen and (min-width: 76.25em) {
-  html.maia-sidebar-collapsed .md-sidebar--primary {
-    display: none;
-  }
-
-  html.maia-sidebar-collapsed .md-content {
-    margin-left: 0;
-  }
-
-  html.maia-sidebar-collapsed .md-main__inner {
-    max-width: 100%;
-  }
+/* Botões Anterior / Próximo em vermelho */
+.md-footer__link {
+  background-color: var(--maia-red) !important;
+  color: #ffffff !important;
+  border-radius: 8px;
 }
 
-/* Página inicial: ícone de casinha no título */
-body.maia-home-page .md-typeset h1::before {
-  content: "⌂ ";
-  color: var(--maia-azul);
+.md-footer__link:hover {
+  opacity: 0.92;
 }
 
-/* Títulos e itens enumerados com letras */
-.maia-letter-heading {
-  color: var(--maia-azul);
+.md-footer__direction,
+.md-footer__title,
+.md-footer__button svg {
+  color: #ffffff !important;
 }
 
-/* Barra de ações (Copiar / Exportar PDF) */
+/* Rodapé inferior */
+.md-footer-meta {
+  background-color: #ffffff !important;
+  border-top: 2px solid var(--maia-red) !important;
+}
+
+.md-footer-meta__inner > *:not(.maia-custom-footer) {
+  display: none !important;
+}
+
+.maia-custom-footer {
+  width: 100%;
+  text-align: center;
+  color: var(--maia-red);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Botões Copiar / PDF */
 .maia-page-actions-bar {
-  position: relative;
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 1rem;
+  margin-bottom: 12px;
+  position: relative;
 }
 
 .maia-split-btn {
   display: inline-flex;
-  border: 1px solid var(--maia-borda);
-  border-radius: 0.375rem;
-  overflow: hidden;
+  border: 1px solid var(--maia-border);
+  border-radius: 6px;
   background: #ffffff;
+  overflow: hidden;
 }
 
 .maia-split-btn__main,
 .maia-split-btn__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.7rem;
+  gap: 6px;
+  padding: 6px 10px;
   border: 0;
   background: transparent;
-  color: var(--maia-texto);
-  font-size: 0.85rem;
+  color: #18181b;
+  font-size: 0.8rem;
   cursor: pointer;
 }
 
 .maia-split-btn__toggle {
-  border-left: 1px solid var(--maia-borda);
+  border-left: 1px solid var(--maia-border);
 }
 
 .maia-split-btn svg,
 .maia-dropdown-item svg {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
 }
 
 .maia-actions-dropdown {
   display: none;
   position: absolute;
-  top: calc(100% + 0.35rem);
+  top: calc(100% + 6px);
   right: 0;
   z-index: 40;
-  min-width: 17rem;
-  padding: 0.35rem;
-  border: 1px solid var(--maia-borda);
-  border-radius: 0.5rem;
+  min-width: 260px;
+  padding: 6px;
   background: #ffffff;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  border: 1px solid var(--maia-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .maia-actions-dropdown.is-open {
@@ -145,18 +183,18 @@ body.maia-home-page .md-typeset h1::before {
 .maia-dropdown-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 8px;
   width: 100%;
-  padding: 0.55rem 0.65rem;
+  padding: 8px 10px;
   border: 0;
-  border-radius: 0.375rem;
+  border-radius: 6px;
   background: transparent;
   text-align: left;
   cursor: pointer;
 }
 
 .maia-dropdown-item:hover {
-  background: #f8fafc;
+  background: rgba(8, 119, 162, 0.08);
 }
 
 .maia-dropdown-item__text {
@@ -165,37 +203,22 @@ body.maia-home-page .md-typeset h1::before {
 }
 
 .maia-dropdown-item__title {
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--maia-texto);
+  color: #18181b;
 }
 
 .maia-dropdown-item__desc {
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: 0.72rem;
+  color: #475569;
 }
 
 .maia-dropdown-divider {
   height: 1px;
-  margin: 0.35rem 0;
+  margin: 4px 0;
   background: #e2e8f0;
 }
 
-/* Rodapé */
-.md-footer-meta {
-  background: #ffffff;
-  border-top: 2px solid var(--maia-vermelho);
-}
-
-.maia-custom-footer {
-  width: 100%;
-  padding: 0.75rem 0;
-  text-align: center;
-  color: var(--maia-texto);
-  font-size: 0.875rem;
-}
-
-/* Impressão / PDF */
 @media print {
   .md-header,
   .md-sidebar,
@@ -204,7 +227,8 @@ body.maia-home-page .md-typeset h1::before {
     display: none !important;
   }
 
-  .md-content {
-    margin: 0 !important;
+  .md-content__inner {
+    border: 0 !important;
+    padding: 0 !important;
   }
 }
