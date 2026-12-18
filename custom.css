@@ -149,27 +149,36 @@ body,
 
   .md-sidebar--primary .md-sidebar__inner {
     position: sticky;
-    top: 48px;
+    top: 56px; /* ajuste fino alinhado ao header */
     width: var(--maia-sidebar-width);
-    height: calc(100vh - 48px);
+    height: calc(100vh - 56px);
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    overflow: visible;
-    transform: none;
-    visibility: visible;
+    overflow: hidden;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
   }
 
   .md-sidebar--primary .md-sidebar__scrollwrap {
     flex: 1 1 auto;
-    height: 100%;
+    min-height: 0;
+    height: auto;
     max-height: 100%;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-gutter: stable;
+    padding-top: 8px;
     padding-right: 6px;
   }
 
-  .md-sidebar--primary .md-nav,
+  .md-sidebar--primary .md-nav--primary {
+    display: block;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
   .md-sidebar--primary .md-nav__list {
     height: auto !important;
     max-height: none !important;
