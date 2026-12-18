@@ -83,28 +83,25 @@ function ajustarAlturaMenuLateral() {
   const sidebarInner = document.querySelector(".md-sidebar--primary .md-sidebar__inner");
   const scrollwrap = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
   const header = document.querySelector(".md-header");
-  const footerMeta = document.querySelector(".md-footer-meta");
 
   if (!sidebarInner) return;
 
   if (window.innerWidth < 1220 || document.documentElement.classList.contains("maia-sidebar-collapsed")) {
     sidebarInner.style.top = "";
     sidebarInner.style.height = "";
-    if (scrollwrap) {
-      scrollwrap.style.maxHeight = "";
-    }
+    if (scrollwrap) scrollwrap.style.maxHeight = "";
     return;
   }
 
   const headerBottom = header ? Math.round(header.getBoundingClientRect().bottom) : 56;
-  let limiteInferior = window.innerHeight;
+  sidebarInner.style.top = headerBottom + "px";
+  sidebarInner.style.height = "calc(100vh - " + headerBottom + "px)";
 
-  if (footerMeta) {
-    const footerTop = Math.round(footerMeta.getBoundingClientRect().top);
-    if (footerTop < window.innerHeight) {
-      limiteInferior = footerTop;
-    }
+  if (scrollwrap) {
+    scrollwrap.style.overflowY = "auto";
+    scrollwrap.style.maxHeight = "calc(100vh - " + headerBottom + "px)";
   }
+}
 
   const altura = Math.max(240, limiteInferior - headerBottom);
   sidebarInner.style.top = headerBottom + "px";
