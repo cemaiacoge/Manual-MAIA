@@ -16,6 +16,9 @@
   --maia-surface: #ffffff;
   --maia-border: #dce6ef;
   --maia-search-bg: #f8fafc;
+
+  /* Aumenta a largura útil do grid do MkDocs Material */
+  --md-grid-fg-width: 96rem;
 }
 
 /* Fundo geral azul-gelo suave */
@@ -91,6 +94,22 @@ body,
   }
 }
 
+/* Expansão da área principal de leitura */
+.md-grid {
+  max-width: 96rem !important;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    width: 15.5rem !important;
+  }
+
+  .md-content {
+    max-width: none !important;
+    flex: 1 1 auto !important;
+  }
+}
+
 /* Menu lateral: comportamento nativo do MkDocs Material */
 .md-sidebar--primary .md-nav {
   font-size: 0.8rem;
@@ -134,8 +153,9 @@ body,
   background-color: var(--maia-surface);
   border: 1px solid var(--maia-border);
   border-radius: 12px;
-  padding: 28px 44px 44px;
+  padding: 28px 52px 44px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  max-width: none !important;
 }
 
 @media screen and (max-width: 76.24em) {
@@ -342,8 +362,8 @@ body.maia-home-page .md-typeset h1::before {
 
 @media screen and (min-width: 76.25em) {
   .md-footer .md-footer__inner:has(.md-footer__link) {
-    margin-left: calc(12rem + 16px);
-    max-width: calc(100% - 12rem - 16px);
+    margin-left: calc(15.5rem + 16px);
+    max-width: calc(100% - 15.5rem - 16px);
   }
 }
 
