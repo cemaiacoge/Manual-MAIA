@@ -12,6 +12,7 @@
   --gitbook-nav-blue: #3b5b7c;
   --gitbook-bg-blue: #f2f7fb;
   --gitbook-border: #dce6ef;
+  --maia-sidebar-width: 17.5rem;
 }
 
 /* 1. FUNDO GERAL AZUL CLARO SUAVE */
@@ -94,10 +95,6 @@ body,
 }
 
 /* 3. LAYOUT DE TELA CHEIA: MENU LATERAL COM BARRA DE ROLAGEM PRÓPRIA E RECOLHÍVEL */
-:root {
-  --maia-sidebar-width: 17.5rem;
-}
-
 .md-grid {
   max-width: 100% !important;
   margin-left: 0 !important;
@@ -112,7 +109,7 @@ body,
 
 /* Barra de rolagem do menu (vale no desktop e na gaveta do celular) */
 .md-sidebar--primary .md-sidebar__scrollwrap {
-  scrollbar-width: thin; /* Firefox */
+  scrollbar-width: thin;
   scrollbar-color: #9aa7b2 #eef3f7;
 }
 
@@ -145,13 +142,14 @@ body,
     width: var(--maia-sidebar-width);
     flex: 0 0 var(--maia-sidebar-width);
     align-self: flex-start;
+    transition: width 0.25s ease;
   }
 
   .md-sidebar--primary .md-sidebar__inner {
     position: sticky;
     top: 56px;
     width: var(--maia-sidebar-width);
-    max-height: calc(100vh - 56px);
+    height: calc(100vh - 56px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -164,7 +162,7 @@ body,
     overflow-x: hidden !important;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    padding-bottom: 32px;
+    padding: 8px 6px 32px 0;
   }
 
   .md-sidebar--primary .md-nav,
@@ -173,7 +171,6 @@ body,
     max-height: none !important;
     overflow: visible !important;
   }
-}
 
   html.maia-sidebar-collapsed .md-sidebar--primary {
     width: 0;
@@ -184,7 +181,10 @@ body,
   html.maia-sidebar-collapsed .md-sidebar--primary .md-sidebar__inner {
     display: none;
   }
-}
+
+  html.maia-sidebar-collapsed .md-footer__inner {
+    padding-left: 20px !important;
+  }
 
   /* Botão no cabeçalho */
   .maia-sidebar-toggle {
