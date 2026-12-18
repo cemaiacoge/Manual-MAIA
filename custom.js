@@ -109,26 +109,6 @@ function ajustarAlturaMenuLateral() {
   }
 }
 
-  const altura = Math.max(240, limiteInferior - headerBottom);
-  sidebarInner.style.top = headerBottom + "px";
-  sidebarInner.style.height = altura + "px";
-
-  if (scrollwrap) {
-    scrollwrap.style.overflowY = "auto";
-    scrollwrap.style.maxHeight = "";
-  }
-}
-
-  const altura = Math.max(240, limiteInferior - headerBottom);
-  sidebarInner.style.top = headerBottom + "px";
-  sidebarInner.style.height = altura + "px";
-
-  if (scrollwrap) {
-    scrollwrap.style.overflowY = "auto";
-    scrollwrap.style.maxHeight = altura + "px";
-  }
-}
-
 function copiarConteudoPagina(botaoTitulo) {
   const article = document.querySelector(".md-content__inner");
   if (!article) return;
