@@ -89,17 +89,23 @@ function ajustarAlturaMenuLateral() {
   if (window.innerWidth < 1220 || document.documentElement.classList.contains("maia-sidebar-collapsed")) {
     sidebarInner.style.top = "";
     sidebarInner.style.height = "";
-    if (scrollwrap) scrollwrap.style.maxHeight = "";
+    sidebarInner.style.maxHeight = "";
+    if (scrollwrap) {
+      scrollwrap.style.height = "";
+      scrollwrap.style.maxHeight = "";
+    }
     return;
   }
 
   const headerBottom = header ? Math.round(header.getBoundingClientRect().bottom) : 56;
   sidebarInner.style.top = headerBottom + "px";
-  sidebarInner.style.height = "calc(100vh - " + headerBottom + "px)";
+  sidebarInner.style.height = "";
+  sidebarInner.style.maxHeight = "calc(100vh - " + headerBottom + "px)";
 
   if (scrollwrap) {
-    scrollwrap.style.overflowY = "auto";
+    scrollwrap.style.height = "100%";
     scrollwrap.style.maxHeight = "calc(100vh - " + headerBottom + "px)";
+    scrollwrap.style.overflowY = "auto";
   }
 }
 
