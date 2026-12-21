@@ -1,0 +1,176 @@
+name: Normalizar assets do Manual MAIA
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_branch:
+        description: "Branch de destino para o Pull Request"
+        required: true
+        default: "main"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  normalizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do branch de trabalho
+        uses: actions/checkout@v4
+        with:
+          ref: chore/normalizar-assets-maia
+          fetch-depth: 0
+
+      - name: Configurar Python e Git
+        run: |
+          python3 --version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Normalizar home/assets e reescrever caminhos relativos
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import unicodedata
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          ROOT = Path(".")
+          HOME = ROOT / "home"
+          ASSETS = HOME / "assets"
+
+          if not ASSETS.exists():
+              print("ERRO: pasta home/assets não encontrada.")
+              raise SystemExit(1)
+
+          def slug_nome(filename: str) -> str:
+              p = Path(filename)
+              stem = unicodedata.normalize("NFKD", p.stem)
+              stem = stem.encode("ascii", "ignore").decode("ascii")
+              stem = re.sub(r"[^A-Za-z0-9._-]+", "-", stem)
+              stem = re.sub(r"-{2,}", "-", stem).strip("-.").lower()
+              if not stem:
+                  stem = "imagem"
+              ext = p.suffix.lower()
+              return f"{stem}{ext}"
+
+          # 1. Renomear ficheiros em home/assets/ com git mv (evita duplicatas)
+          rename_map = {}  # nome_antigo_lower -> nome_novo
+          existing = {p.name.lower(): p.name for p in ASSETS.iterdir() if p.is_file()}
+
+          for item in sorted(ASSETS.iterdir()):
+              if not item.is_file() or item.name.startswith("."):
+                  continue
+              novo_nome = slug_nome(item.name)
+              destino = ASSETS / novo_nome
+
+              if item.name == novo_nome:
+                  rename_map[item.name.lower()] = novo_nome
+                  continue
+
+              if destino.exists():
+                  base = Path(novo_nome).stem
+                  ext = Path(novo_nome).suffix
+                  i = 1
+                  while (ASSETS / f"{base}-{i}{ext}").exists():
+                      i += 1
+                  novo_nome = f"{base}-{i}{ext}"
+                  destino = ASSETS / novo_nome
+
+              subprocess.run(
+                  ["git", "mv", str(item.as_posix()), str(destino.as_posix())],
+                  check=True,
+              )
+              rename_map[item.name.lower()] = novo_nome
+              print(f"RENOMEADO: {item.name} -> {novo_nome}")
+
+          # Mapa auxiliar também sem hífens/pontos para casar variações antigas
+          def normalizar_chave(s: str) -> str:
+              s = unquote(s.split("?")[0].split("#")[0])
+              s = Path(s).name
+              s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+              return s.lower()
+
+          por_chave = {}
+          for k, v in rename_map.items():
+              por_chave[k] = v
+              por_chave[normalizar_chave(k)] = v
+              por_chave[normalizar_chave(v)] = v
+
+          # 2. Varrer todos os .md dentro de home/ (inclui home/homemaia/ e subpastas)
+          faltantes = []
+          md_pattern = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:[^)]*)\)")
+          img_pattern = re.compile(r'(<img\b[^>]*\bsrc=["\'])([^"\']+)(["\'][^>]*>)', re.IGNORECASE)
+
+          for md_path in sorted(HOME.rglob("*.md")):
+              conteudo = md_path.read_text(encoding="utf-8", errors="ignore")
+              profundidade = len(md_path.relative_to(HOME).parts) - 1
+              prefixo = "../" * profundidade if profundidade > 0 else ""
+
+              def resolver_destino(ref_raw: str):
+                  ref_limpo = unquote(ref_raw.split("?")[0].split("#")[0]).strip()
+                  if ref_limpo.startswith(("http://", "https://", "data:")):
+                      return None
+                  if "assets/" not in ref_limpo and ".gitbook/assets/" not in ref_limpo:
+                      return None
+                  chave = normalizar_chave(ref_limpo)
+                  nome_final = por_chave.get(chave)
+                  if not nome_final:
+                      faltantes.append((str(md_path.as_posix()), ref_raw))
+                      return None
+                  return f"{prefixo}assets/{nome_final}"
+
+              def repl_md(m):
+                  alt, ref = m.group(1), m.group(2)
+                  novo_ref = resolver_destino(ref)
+                  return f"![{alt}]({novo_ref})" if novo_ref else m.group(0)
+
+              def repl_img(m):
+                  abertura, ref, fechamento = m.group(1), m.group(2), m.group(3)
+                  novo_ref = resolver_destino(ref)
+                  return f"{abertura}{novo_ref}{fechamento}" if novo_ref else m.group(0)
+
+              novo_conteudo = md_pattern.sub(repl_md, conteudo)
+              novo_conteudo = img_pattern.sub(repl_img, novo_conteudo)
+
+              if novo_conteudo != conteudo:
+                  md_path.write_text(novo_conteudo, encoding="utf-8")
+                  print(f"ATUALIZADO: {md_path.as_posix()}")
+
+          print("\n=== RELATÓRIO DE IMAGENS NÃO ENCONTRADAS EM home/assets/ ===")
+          if not faltantes:
+              print("Nenhuma imagem faltante encontrada.")
+          else:
+              for arq, ref in sorted(set(faltantes)):
+                  print(f"FALTANDO: {arq} -> {ref}")
+          PY
+
+      - name: Commit e push das alterações
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nenhuma alteração para commitar."
+            exit 0
+          fi
+          git add -A
+          git commit -m "chore: normaliza home/assets e atualiza caminhos relativos nos .md"
+          git push origin chore/normalizar-assets-maia
+
+      - name: Criar ou atualizar Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ inputs.base_branch }}
+        run: |
+          EXISTING_PR=$(gh pr list --head chore/normalizar-assets-maia --base "$BASE_BRANCH" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            echo "PR já existe: #$EXISTING_PR"
+          else
+            gh pr create \
+              --base "$BASE_BRANCH" \
+              --head chore/normalizar-assets-maia \
+              --title "chore: normaliza assets do Manual MAIA e caminhos relativos" \
+              --body "Normaliza nomes em home/assets/ (sem acentos, espaços ou parênteses) e atualiza referências relativas nos arquivos .md em home/homemaia/. Confira o log do workflow para eventuais imagens faltantes."
+          fi
