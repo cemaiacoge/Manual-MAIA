@@ -3,7 +3,6 @@
 * [Manual de Apuração de Ilícitos Administrativos](README.md "Página Inicial do Manual de Apuração de Ilícitos Administrativos - MAIA")
   * [Contra-capa](homemaia/contra-capa.md)
   * [Contra-capa](homemaia/contra-capa-1.md)
-  * [Sumário](homemaia/sumario.md)
   * [1. A CORREIÇÃO ADMINISTRATIVA NO ESTADO DEMOCRÁTICO DE DIREITO](homemaia/1.-a-correicao-administrativa-no-estado-democratico-de-direito.md)
   * [2. ASPECTOS GERAIS DO REGIME DISCIPLINAR DO ESTADO DE MINAS GERAIS](homemaia/2.-aspectos-gerais-do-regime-disciplinar-do-estado-de-minas-gerais/README.md)
     * [2.1. PRINCÍPIOS APLICÁVEIS À SEARA DISCIPLINAR](homemaia/2.-aspectos-gerais-do-regime-disciplinar-do-estado-de-minas-gerais/2.1.-principios-aplicaveis-a-seara-disciplinar.md)
