@@ -34,7 +34,7 @@ O regime disciplinar é formado por normas, as quais se exprimem por meio de reg
 
 A tabela a seguir apresenta uma visão geral das normas do Estatuto dos Servidores relativas à apuração de irregularidades.
 
-<figure><img src="../../.gitbook/assets/tabela título 2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../assets/tabela-titulo-2.jpg" alt="Visão geral do regime disciplinar" width="100%"><figcaption></figcaption></figure>
 
 A finalidade deste tópico do Manual é apresentar aspectos gerais do regime disciplinar, que devem orientar a interpretação das normas do Estatuto dos Servidores:
 
