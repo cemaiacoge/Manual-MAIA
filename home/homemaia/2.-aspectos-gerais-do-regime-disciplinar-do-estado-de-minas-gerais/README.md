@@ -34,22 +34,20 @@ O regime disciplinar é formado por normas, as quais se exprimem por meio de reg
 
 A tabela a seguir apresenta uma visão geral das normas do Estatuto dos Servidores relativas à apuração de irregularidades.
 
-<figure><img src="../assets/tabela-titulo-2.jpg" alt="Visão geral do regime disciplinar" width="100%"><figcaption></figcaption></figure>
-
 A finalidade deste tópico do Manual é apresentar aspectos gerais do regime disciplinar, que devem orientar a interpretação das normas do Estatuto dos Servidores:
 
-&#x20;          2.1 Princípios aplicáveis à seara disciplinar;
+2.1 Princípios aplicáveis à seara disciplinar;
 
-&#x20;          2.2 Independência das instâncias de responsabilização;
+2.2 Independência das instâncias de responsabilização;
 
-&#x20;          2.3 Responsabilidade disciplinar;
+2.3 Responsabilidade disciplinar;
 
-&#x20;          2.4 Dever de apurar e juízo de admissibilidade;
+2.4 Dever de apurar e juízo de admissibilidade;
 
-&#x20;          2.5 Abrangência subjetiva da Lei n° 869/1952;
+2.5 Abrangência subjetiva da Lei n° 869/1952;
 
-&#x20;          2.6 Ilícitos disciplinares previstos na Lei n° 869/1952;
+2.6 Ilícitos disciplinares previstos na Lei n° 869/1952;
 
-&#x20;          2.7 Sanções disciplinares previstas na Lei n° 869/1952;
+2.7 Sanções disciplinares previstas na Lei n° 869/1952;
 
-&#x20;          2.8 Prescrição.
+2.8 Prescrição.
