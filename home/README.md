@@ -32,7 +32,7 @@ layout:
 
 ***
 
-<figure><img src=".gitbook/assets/Brasão MG - Cor.png" alt="" width="188"><figcaption></figcaption></figure>
+<figure><img src="assets/brasao-mg.png" alt="Brasão de Minas Gerais" width="188"><figcaption></figcaption></figure>
 
 <p align="center">Controladoria-Geral do Estado</p>
 
