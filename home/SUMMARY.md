@@ -153,7 +153,7 @@
       * [8.15.2. PUBLICAÇÃO EXTRAORDINÁRIA APLICADA NO PAR](homemaia/8.-o-processo-administrativo-de-responsabilizacao-par/8.15.-sancoes-administrativas/8.15.2.-publicacao-extraordinaria-aplicada-no-par.md)
     * [8.16. CADASTRO NACIONAL DE EMPRESAS PUNIDAS - CNEP](homemaia/8.-o-processo-administrativo-de-responsabilizacao-par/8.16.-cadastro-nacional-de-empresas-punidas-cnep.md)
   * [9. OUTROS ASPECTOS RELEVANTES DA LEI N° 12.846, DE 2013](homemaia/9.-outros-aspectos-relevantes-da-lei-n-12.846-de-2013.md)
-  * [9. OUTROS ASPECTOS RELEVANTES DA LEI N° 12.846, DE 2013](homemaia/9.-outros-aspectos-relevantes-da-lei-n-12.846-de-2013-1.md)
+  * [10. DESTAQUES DA JURISPRUDÊNCIA DO SUPERIOR TRIBUNAL DE JUSTIÇA SOBRE A LEI Nº 12.846, DE 2013](homemaia/9.-outros-aspectos-relevantes-da-lei-n-12.846-de-2013-1.md)
   * [POSFÁCIO - 1. Conceitos Introdutórios](homemaia/posfacio-1.-conceitos-introdutorios.md)
   * [POSFÁCIO - 2. Conceitos de Provas Direta e Indireta e Ausência de Diferenciação Valorativa](homemaia/posfacio-2.-conceitos-de-provas-direta-e-indireta-e-ausencia-de-diferenciacao-valorativa.md)
   * [POSFÁCIO - 3. Indício de Prova e Prova Indireta por Indício](homemaia/posfacio-3.-indicio-de-prova-e-prova-indireta-por-indicio.md)
