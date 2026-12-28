@@ -25,7 +25,7 @@ layout:
 
 O dever de apurar possui previsão expressa no art. 218 da Lei Estadual n° 869/1952, determinando que:
 
-> <h5 align="center"><mark style="color:$tint;"><strong>Art. 218. A autoridade que tiver ciência ou notícia da ocorrência de irregularidades no serviço público é obrigada a promover-lhe a apuração imediata por meio de sumários, inquérito ou processo administrativo.</strong></mark> </h5>
+> <h5 align="center"><strong>Art. 218. A autoridade que tiver ciência ou notícia da ocorrência de irregularidades no serviço público é obrigada a promover-lhe a apuração imediata por meio de sumários, inquérito ou processo administrativo.</strong></h5>
 
 O dispositivo possui fundamento constitucional, extraído da indisponibilidade do interesse público, já tratado neste Manual. Se o interesse é público e o gestor é seu mero administrador, não cabe a ele um juízo de seletividade quanto às transgressões disciplinares que irá, ou não, apurar. A autoridade deve, assim, atuar em todos os casos em que se impõe a aplicação do regime disciplinar.
 
@@ -37,9 +37,9 @@ Nesse contexto, a autoridade que determinará a apuração da irregularidade é 
 
 Tal premissa é relevante para o estudo da prescrição, que tem início com a ciência do fato pela Administração Pública. Ora, o prazo prescricional começa a contar da ciência da irregularidade pela Administração Pública, que, de imediato, precisa promover a apuração. Logo, considerando a inexistência física da Administração Pública e a teoria da imputação volitiva (teoria do órgão), a ciência dos fatos por parte da Administração Pública se dá no momento do conhecimento dos fatos irregulares pela autoridade competente para apurá-los, que são aquelas do art. 219 e as demais que serão tratadas neste Manual. Essa é a conclusão extraída da leitura combinada dos arts. 218 e 219 da Lei Estadual n° 869/1952.
 
-Outro aspecto relevante diz respeito à forma pela qual a autoridade toma ciência da irregularidade – se de forma direta ou provocada. A ciência é direta quando, no exercício natural de suas  atividades funcionais, a autoridade detecta a prática de transgressão por um de seus servidores, como, por exemplo, quando o gestor máximo de uma autarquia descobre, ao analisar a folha de ponto de um de seus subordinados, a prática de inassiduidade.
+Outro aspecto relevante diz respeito à forma pela qual a autoridade toma ciência da irregularidade – se de forma direta ou provocada. A ciência é direta quando, no exercício natural de suas atividades funcionais, a autoridade detecta a prática de transgressão por um de seus servidores, como, por exemplo, quando o gestor máximo de uma autarquia descobre, ao analisar a folha de ponto de um de seus subordinados, a prática de inassiduidade.
 
-No entanto, a regra é a ciência provocada, em que a notícia da irregularidade chega até a autoridade, através de denúncia (identificada ou anônima), intercâmbio informacional de outro órgão, informações veiculadas na mídia ou qualquer outro meio que o faça conhecer a matéria. Inclui-se, aqui, o dever que incumbe aos próprios servidores de “levar ao conhecimento da autoridade superior irregularidade de que tiver tenha ciência em razão do cargo”.&#x20;
+No entanto, a regra é a ciência provocada, em que a notícia da irregularidade chega até a autoridade, através de denúncia (identificada ou anônima), intercâmbio informacional de outro órgão, informações veiculadas na mídia ou qualquer outro meio que o faça conhecer a matéria. Inclui-se, aqui, o dever que incumbe aos próprios servidores de “levar ao conhecimento da autoridade superior irregularidade de que tiver tenha ciência em razão do cargo”.
 
 <table data-header-hidden><thead><tr><th width="110"></th><th></th></tr></thead><tbody><tr><td></td><td><p>Art. 216 - São deveres do funcionário:</p><p>[...]</p><p>VIII - levar ao conhecimento da autoridade superior irregularidade de que tiver ciência em razão do cargo;</p></td></tr></tbody></table>
 
@@ -51,7 +51,7 @@ Isso porque a instauração de um PAD é, por si só, um mal para o servidor pro
 
 Além disso, o servidor que responde a processo administrativo disciplinar fica impedido de exonerar-se ou afastar-se por motivo particular dentro do período legal de duração do PAD, que no âmbito do Estado de Minas Gerais, é de 150 (cento e cinquenta) dias. Sobre esse ponto, foi elaborada Súmula Administrativa com o seguinte teor:
 
-<table data-header-hidden><thead><tr><th width="110"></th><th></th></tr></thead><tbody><tr><td></td><td><p><a href="https://conrege.mg.gov.br/legislacoes/sumulas-administrativas"><mark style="color:$tint;"><strong>SÚMULA Nº 10, DE 27/04/2021</strong></mark></a></p><p><a href="https://conrege.mg.gov.br/legislacoes/sumulas-administrativas"><strong>Área de concentração:</strong> Correição.</a></p><p><a href="https://conrege.mg.gov.br/legislacoes/sumulas-administrativas">(Publicada no Diário do Executivo de Minas Gerais de 28/04/2021, página 2). O processo administrativo disciplinar que puder culminar na aplicação da pena de demissão e estiver pendente de conclusão por motivos alheios ao processado, não obsta a que seja deferido o pedido de exoneração por ele formulado, após superado o prazo máximo de 150 dias do início do processo, nos termos do art. 251, parágrafo único c/c arts. 220, §2º, e 223, todos da Lei estadual nº 869/52.</a></p></td></tr></tbody></table>
+<table data-header-hidden><thead><tr><th width="110"></th><th></th></tr></thead><tbody><tr><td></td><td><p><a href="https://conrege.mg.gov.br/legislacoes/sumulas-administrativas"><strong>SÚMULA Nº 10, DE 27/04/2021</strong></a></p><p><a href="https://conrege.mg.gov.br/legislacoes/sumulas-administrativas"><strong>Área de concentração:</strong> Correição.</a></p><p><a href="https://conrege.mg.gov.br/legislacoes/sumulas-administrativas">(Publicada no Diário do Executivo de Minas Gerais de 28/04/2021, página 2). O processo administrativo disciplinar que puder culminar na aplicação da pena de demissão e estiver pendente de conclusão por motivos alheios ao processado, não obsta a que seja deferido o pedido de exoneração por ele formulado, após superado o prazo máximo de 150 dias do início do processo, nos termos do art. 251, parágrafo único c/c arts. 220, §2º, e 223, todos da Lei estadual nº 869/52.</a></p></td></tr></tbody></table>
 
 Por essas razões, somadas ainda ao alto custo referente à instrumentalização do PAD, o juízo de admissibilidade é essencial à atividade correcional, sendo determinante a análise prévia da existência da materialidade, dos indícios de autoria e, se possível, das circunstâncias que gravitam a temática.
 
@@ -69,15 +69,7 @@ Ressalta-se que a denúncia ou representação que não contiver os requisitos p
 
 Portanto, no juízo de admissibilidade, a autoridade pode decidir pelo(a):
 
-&#x20;         <mark style="color:cyan;">**▪**</mark> arquivamento da denúncia/representação;
-
-&#x20;         <mark style="color:cyan;">**▪**</mark> instauração de procedimento investigativo (investigação preliminar ou sindicância);
-
-&#x20;         <mark style="color:cyan;">**▪**</mark> instauração de processo administrativo disciplinar; ou
-
-&#x20;         <mark style="color:cyan;">**▪**</mark> proposta de compromisso de ajustamento disciplinar.
-
-<p align="center"></p>
+<table data-header-hidden><thead><tr><th width="110"></th><th></th></tr></thead><tbody><tr><td></td><td><p><strong>▪</strong> arquivamento da denúncia/representação;</p><p><strong>▪</strong> instauração de procedimento investigativo (investigação preliminar ou sindicância);</p><p><strong>▪</strong> instauração de processo administrativo disciplinar; ou</p><p><strong>▪</strong> proposta de compromisso de ajustamento disciplinar.</p></td></tr></tbody></table>
 
 Na seara do juízo de admissibilidade, institucionalizou-se documento denominado Matriz de Admissibilidade Correcional, que é um instrumento que sintetiza os elementos de informação relevantes, de forma objetiva, em um quadro com colunas e linhas, associando o suposto agente público à conduta em tese irregular e ao possível enquadramento legal, que servirá de apoio para subsidiar a decisão da autoridade competente.
 
