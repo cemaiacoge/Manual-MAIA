@@ -30,29 +30,33 @@ layout:
 
 <p align="center"></p>
 
+<p> </p>
+
 <p align="center"><strong>CONTROLADORA-GERAL DO ESTADO</strong></p>
 
 <p align="center"><strong>Marcela Oliveira Ferreira Dias</strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>CONTROLADOR-GERAL DO ESTADO ADJUNTO</strong></p>
 
 <p align="center"><strong>Igor Martins da Costa</strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>CHEFE DE GABINETE</strong></p>
 
 <p align="center"><strong>Barbara Campos Andrade</strong></p>
-
-
+<p> </p>
 
 <p align="center"><strong>CORREGEDOR-GERAL</strong></p>
 
 <p align="center"><strong>Uriel Brandão de Rezende Alvim Segundo</strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>SUPERINTENDENTE CENTRAL DE ANÁLISE E SUPERVISÃO CORREICIONAL</strong></p>
 
@@ -68,9 +72,10 @@ layout:
 
 <p align="center"><strong>DIRETORA CENTRAL DE ANÁLISE E SUPERVISÃO CORRECIONAL DA ÁREA SOCIAL</strong></p>
 
-<p align="center"><strong>Luciana Versiani dos Reis</strong></p>
+<p align="center"><strong></strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>SUPERINTENDENTE CENTRAL DE RESPONSABILIZAÇÃO DE A GENTES PÚBLICOS</strong></p>
 
@@ -89,6 +94,7 @@ layout:
 <p align="center"><strong>Judismar Wailton Figueiredo Andrade</strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>SUPERINTENDENTE CENTRAL DE RESPONSABILIZAÇÃO DE PESSOA JURÍDICA</strong></p>
 
@@ -107,12 +113,14 @@ layout:
 <p align="center"><strong>Elky do Vale Santos</strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>CHEFE DO NÚCLEO TÉCNICO</strong></p>
 
 <p align="center"><strong>Michel Dib Jacob Abasse</strong></p>
 
 &#x20;
+<p> </p>
 
 <p align="center"><strong>CHEFE DO NÚCLEO DE GESTÃO DE DOCUMENTOS E PROCESSOS</strong></p>
 
