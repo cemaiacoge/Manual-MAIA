@@ -80,6 +80,7 @@
         * [5.2.8.3. PROVAS ILÍCITAS](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.8.-prova/5.2.8.3.-provas-ilicitas/README.md)
           * [5.2.8.3.1. PROVAS ILÍCITAS X PROVAS ILEGÍTIMAS](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.8.-prova/5.2.8.3.-provas-ilicitas/5.2.8.3.1.-provas-ilicitas-x-provas-ilegitimas.md)
         * [5.2.8.4. ESPÉCIES DE PROVAS](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.8.-prova/5.2.8.4.-especies-de-provas.md)
+        * [5.2.8.5. CADEIA DE CUSTÓDIA NO PROCESSO ADMINISTRATIVO DISCIPLINAR](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.8.-prova/5.2.8.4.-especies-de-provas-1.md)
       * [5.2.9. AUDIÊNCIA](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.9.-audiencia/README.md)
         * [5.2.9.1. POSTURA E DISPOSIÇÃO DOS MEMBROS DA COMISSÃO](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.9.-audiencia/5.2.9.1.-postura-e-disposicao-dos-membros-da-comissao.md)
         * [5.2.9.2. INQUIRIÇÃO E CONTRADITA](homemaia/5.-processo-administrativo-disciplinar/5.2.-instrucao-processual/5.2.9.-audiencia/5.2.9.2.-inquiricao-e-contradita/README.md)
