@@ -161,6 +161,40 @@ body.maia-home-page .md-typeset h1::before {
   color: var(--maia-teal) !important;
 }
 
+/* Justificação padrão do corpo (exclui capa, contra-capas e ficha catalográfica) */
+.md-typeset p,
+.md-typeset li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Mantém títulos, tabelas, citações e blocos de código sem justificar */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset table p,
+.md-typeset table li,
+.md-typeset blockquote p,
+.md-typeset pre p,
+.md-typeset .admonition p {
+  text-align: left;
+}
+
+/* Exceção via cssclasses no frontmatter YAML (capa, contra-capas e ficha catalográfica) */
+body.sem-justificar .md-typeset p,
+body.sem-justificar .md-typeset li,
+.sem-justificar .md-typeset p,
+.sem-justificar .md-typeset li {
+  text-align: inherit;
+}
+
+/* Exceção alternativa via wrapper HTML na página */
+.md-typeset .sem-justificar p,
+.md-typeset .sem-justificar li {
+  text-align: left;
+}
+
 /* Links no texto em vermelho discreto */
 .md-typeset a {
   color: var(--maia-red);
